@@ -65,6 +65,7 @@
         </section>
 
         <section class="screen play-screen" id="play-screen" aria-labelledby="question-title" hidden>
+          <div class="shop-background" aria-hidden="true"></div>
           <div class="game-topline">
             <div class="game-mode-label"><span class="tiny-star">✦</span><span id="mode-label">CLASS GAME</span><span lang="ja">· クラスでチャレンジ</span></div>
           <div class="score-chip"><img src="./public/assets/coin.png" alt="" /><span>SCORE</span><b id="score-total">0</b></div>
@@ -104,37 +105,36 @@
             </aside>
 
             <section class="question-column">
-              <div class="progress-panel">
-                <div class="round-label"><span id="round-label">ROUND 1 / 7</span><span lang="ja">おだい</span></div>
-                <div class="round-track" id="round-track" aria-label="Question progress"></div>
-              </div>
-
               <article class="question-card">
                 <div class="question-card-top">
+                  <div class="round-label"><span id="round-label">ROUND 1 / 7</span><span lang="ja">おだい</span></div>
                   <div class="category-stamp"><span class="stamp-star">✦</span><span id="category-name">FRUIT</span></div>
-                  <div class="timer-box" id="timer-box" aria-live="off">
-                    <span class="timer-icon">◷</span><b id="timer-value">30</b><span class="timer-unit">SEC</span>
-                  </div>
                 </div>
+                <div class="round-track" id="round-track" aria-label="Question progress"></div>
                 <div class="prompt-block">
                   <p class="prompt-eyebrow">CAN YOU THINK OF ONE?</p>
                   <h1 id="question-title">Name a fruit</h1>
                   <p class="prompt-ja" id="question-ja" lang="ja">果物を1つ言おう</p>
                 </div>
-                <form class="answer-form" id="answer-form" autocomplete="off">
-                  <label class="answer-label" for="answer-input"><span>YOUR ANSWER</span><span lang="ja">こたえ</span></label>
-                  <div class="answer-field-wrap">
-                    <span class="input-spark" aria-hidden="true">✦</span>
-                    <input id="answer-input" name="answer" type="text" maxlength="40" placeholder="Type one word..." autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="answer-feedback" />
-                    <button class="submit-button" type="submit"><span>DROP IT IN</span><span class="submit-jp" lang="ja">いれる</span><span class="submit-arrow" aria-hidden="true">➜</span></button>
-                  </div>
-                  <p class="answer-feedback" id="answer-feedback" aria-live="polite">Small spelling slips are okay. Keep trying until time runs out!</p>
-                </form>
-                <div class="question-actions">
-                  <button id="pass-button" class="pass-button" type="button"><span>PASS</span><span lang="ja">パスする</span><span class="pass-arrow" aria-hidden="true">→</span></button>
-                  <span class="retry-note"><span class="retry-icon">↻</span> UNLIMITED TRIES <span lang="ja">何回でもOK</span></span>
-                </div>
               </article>
+
+              <form class="answer-form" id="answer-form" autocomplete="off">
+                <label class="answer-label visually-hidden" for="answer-input"><span>YOUR ANSWER</span><span lang="ja">こたえ</span></label>
+                <div class="answer-field-wrap">
+                  <div class="timer-box" id="timer-box" aria-live="off">
+                    <span class="timer-icon">◷</span><b id="timer-value">30</b><span class="timer-unit">SEC</span>
+                  </div>
+                  <span class="input-spark" aria-hidden="true">✦</span>
+                  <input id="answer-input" name="answer" type="text" maxlength="40" placeholder="Enter a word" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="answer-feedback" />
+                  <button class="submit-button" type="submit"><span>GO</span><span class="submit-jp" lang="ja">いれる</span></button>
+                </div>
+                <p class="answer-feedback" id="answer-feedback" aria-live="polite">Small spelling slips are okay. Keep trying until time runs out!</p>
+              </form>
+
+              <div class="question-actions">
+                <button id="pass-button" class="pass-button" type="button"><span>PASS</span><span lang="ja">パスする</span><span class="pass-arrow">→</span></button>
+                <span class="retry-note"><span class="retry-icon">↻</span> UNLIMITED TRIES <span lang="ja">何回でもOK</span></span>
+              </div>
 
               <div class="tier-legend">
                 <div class="legend-heading"><span>WORD RARITY</span><span lang="ja">レア度</span><i>·</i><span>HIGHER RARITY = MORE POINTS</span></div>
