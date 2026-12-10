@@ -30,6 +30,9 @@ let score = 0;
 let secondsLeft = ROUND_SECONDS;
 let timerId = null;
 let transitionTimer = null;
+let machineStartTimer = null;
+let capsulePopTimer = null;
+let revealOpenTimer = null;
 let records = [];
 let currentMisses = [];
 let soundEnabled = false;
@@ -100,6 +103,15 @@ function renderQuestion() {
   answerInput.disabled = false;
   answerFeedback.textContent = "Small spelling slips are okay. Keep trying until time runs out!";
   answerFeedback.className = "answer-feedback";
+  clearTimeout(transitionTimer);
+  clearTimeout(machineStartTimer);
+  clearTimeout(capsulePopTimer);
+  clearTimeout(revealOpenTimer);
+  machine.classList.remove("shaking");
+  $("#machine-stage").classList.remove("pulling");
+  $(".status-light").classList.remove("pulling");
+  coinFly.classList.remove("fly");
+  pullCapsule.classList.remove("pop");
   $("#timer-box").classList.remove("warning", "urgent");
   secondsLeft = ROUND_SECONDS;
   updateTimerDisplay();
@@ -240,20 +252,34 @@ function finishRound(answer, status) {
 
 function animateGacha(tier, record) {
   const stage = $("#machine-stage");
+  clearTimeout(transitionTimer);
+  clearTimeout(machineStartTimer);
+  clearTimeout(capsulePopTimer);
+  clearTimeout(revealOpenTimer);
   coinFly.classList.remove("fly");
   pullCapsule.classList.remove("pop");
   pullCapsule.style.setProperty("--capsule-color", tier.color);
   machine.classList.remove("shaking");
   void machine.offsetWidth;
-  machine.classList.add("shaking");
   coinFly.classList.add("fly");
-  window.setTimeout(() => pullCapsule.classList.add("pop"), 360);
-  transitionTimer = window.setTimeout(() => showReveal(record), 820);
+  machineStartTimer = window.setTimeout(() => {
+    stage.classList.add("pulling");
+    $(".status-light").classList.add("pulling");
+    machine.classList.add("shaking");
+  }, 680);
+  capsulePopTimer = window.setTimeout(() => pullCapsule.classList.add("pop"), 1320);
+  transitionTimer = window.setTimeout(() => showReveal(record), 2290);
   stage.setAttribute("aria-label", "The gacha machine is shaking and drawing a " + tier.label + " capsule");
 }
 
 function showReveal(record) {
   window.clearTimeout(transitionTimer);
+  clearTimeout(machineStartTimer);
+  clearTimeout(capsulePopTimer);
+  clearTimeout(revealOpenTimer);
+  $("#machine-stage").classList.remove("pulling");
+  $(".status-light").classList.remove("pulling");
+  machine.classList.remove("shaking");
   const answer = record.answer;
   const passed = !answer;
   const tier = record.tier ? tierFor(record.tier) : null;
@@ -279,11 +305,11 @@ function showReveal(record) {
     revealCapsule.style.setProperty("--tier-color", tier.color);
     revealCapsule.classList.remove("open");
     $("#reveal-burst").classList.remove("show");
-    window.setTimeout(() => {
+    revealOpenTimer = window.setTimeout(() => {
       revealCapsule.classList.add("open");
       $("#reveal-burst").classList.add("show");
       revealCharacter.classList.add("pop");
-    }, 180);
+    }, 850);
   } else {
     revealCharacter.hidden = true;
     revealCapsule.classList.remove("open");
@@ -310,6 +336,7 @@ function renderMoreWords(record) {
 }
 
 function goNext() {
+  clearTimeout(revealOpenTimer);
   revealBackdrop.hidden = true;
   currentIndex += 1;
   if (currentIndex >= currentQuestions.length) {
@@ -322,6 +349,7 @@ function goNext() {
 }
 
 function stopAfterReveal() {
+  clearTimeout(revealOpenTimer);
   revealBackdrop.hidden = true;
   clearInterval(timerId);
   renderResults();
