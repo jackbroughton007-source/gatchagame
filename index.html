@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f0de" />
+    <meta name="description" content="A classroom vocabulary game with a gacha-machine twist." />
+    <title>Gacha Word Quest</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./game.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Gacha Word Quest home">
+          <span class="brand-mark">★</span>
+          <span>GACHA <b>WORD QUEST</b></span>
+        </a>
+        <div class="topbar-right">
+          <span class="edition-tag">ENGLISH CLASS · 英語の時間</span>
+          <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Toggle sound effects">
+            <span aria-hidden="true">♫</span><span class="sound-label">SOUND OFF</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="screen home-screen active" id="home-screen" aria-labelledby="home-title">
+          <div class="home-copy">
+            <p class="eyebrow"><span class="eyebrow-star">✦</span> THINK OF A WORD · GET A SURPRISE</p>
+            <h1 id="home-title">READY, SET,<br /><span>GACHA!</span></h1>
+            <p class="home-intro">Read the category. Think together. Drop in a word and see which friend is waiting inside!</p>
+            <p class="home-intro-ja" lang="ja">カテゴリーを読んで、英単語を答えよう！どのキャラクターに会えるかな？</p>
+            <div class="mode-title">HOW DO YOU WANT TO PLAY? <span lang="ja">あそびかた</span></div>
+            <div class="mode-buttons">
+              <button class="mode-card mode-solo" data-mode="solo" type="button">
+                <span class="mode-icon">1P</span>
+                <span class="mode-name">PLAY SOLO</span>
+                <span class="mode-ja" lang="ja">ひとりであそぶ</span>
+                <span class="mode-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="mode-card mode-class" data-mode="class" type="button">
+                <span class="mode-icon">クラス</span>
+                <span class="mode-name">PLAY AS A CLASS</span>
+                <span class="mode-ja" lang="ja">クラスであそぶ</span>
+                <span class="mode-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div class="how-to"><span class="how-to-star">✦</span><span><b>7 QUESTIONS</b> <i>·</i> 30 SECONDS EACH <i>·</i> TYPE ONE WORD</span></div>
+          </div>
+
+          <div class="home-art" aria-label="The five gacha rarity characters">
+            <div class="hero-caption">YOUR NEW FRIENDS ARE HIDING INSIDE <span>▼</span></div>
+            <div class="friend-lineup" id="friend-lineup"></div>
+            <div class="machine-home-wrap">
+              <div class="machine-shine"></div>
+              <img class="machine-home" src="./public/assets/machine.png" alt="A red and cream gacha capsule machine filled with colorful capsules" />
+              <div class="coin-spark coin-spark-one">✦</div>
+              <div class="coin-spark coin-spark-two">✧</div>
+            </div>
+            <div class="platform-label">THE WORD GACHA <span>★</span></div>
+            <div class="floor-shadow"></div>
+          </div>
+        </section>
+
+        <section class="screen play-screen" id="play-screen" aria-labelledby="question-title" hidden>
+          <div class="game-topline">
+            <div class="game-mode-label"><span class="tiny-star">✦</span><span id="mode-label">CLASS GAME</span><span lang="ja">· クラスでチャレンジ</span></div>
+          <div class="score-chip"><img src="./public/assets/coin.png" alt="" /><span>SCORE</span><b id="score-total">0</b></div>
+          </div>
+
+          <div class="game-layout">
+            <aside class="machine-column" aria-label="Gacha machine">
+              <div class="machine-status"><span class="status-light"></span><span>GACHA MACHINE</span><span class="status-jp" lang="ja">ガチャマシン</span></div>
+              <div class="machine-stage" id="machine-stage">
+                <img class="machine-game" id="machine-image" src="./public/assets/machine.png" alt="" />
+                <div class="machine-glow"></div>
+                <div class="coin-fly" id="coin-fly" aria-hidden="true"><img src="./public/assets/coin.png" alt="" /></div>
+                <div class="pull-capsule" id="pull-capsule" aria-hidden="true"><span></span></div>
+              </div>
+              <div class="machine-footnote"><span>INSERT WORD COIN</span><span class="footnote-jp" lang="ja">ことばコインをいれよう</span></div>
+              <div class="collection-strip" aria-label="Your collected characters">
+                <div class="collection-heading"><span>YOUR FRIENDS</span><span lang="ja">なかまたち</span></div>
+                <div class="collection-slots" id="collection-slots"></div>
+              </div>
+            </aside>
+
+            <section class="question-column">
+              <div class="progress-panel">
+                <div class="round-label"><span id="round-label">ROUND 1 / 7</span><span lang="ja">おだい</span></div>
+                <div class="round-track" id="round-track" aria-label="Question progress"></div>
+              </div>
+
+              <article class="question-card">
+                <div class="question-card-top">
+                  <div class="category-stamp"><span class="stamp-star">✦</span><span id="category-name">FRUIT</span></div>
+                  <div class="timer-box" id="timer-box" aria-live="off">
+                    <span class="timer-icon">◷</span><b id="timer-value">30</b><span class="timer-unit">SEC</span>
+                  </div>
+                </div>
+                <div class="prompt-block">
+                  <p class="prompt-eyebrow">CAN YOU THINK OF ONE?</p>
+                  <h1 id="question-title">Name a fruit</h1>
+                  <p class="prompt-ja" id="question-ja" lang="ja">果物を1つ言おう</p>
+                </div>
+                <form class="answer-form" id="answer-form" autocomplete="off">
+                  <label class="answer-label" for="answer-input"><span>YOUR ANSWER</span><span lang="ja">こたえ</span></label>
+                  <div class="answer-field-wrap">
+                    <span class="input-spark" aria-hidden="true">✦</span>
+                    <input id="answer-input" name="answer" type="text" maxlength="40" placeholder="Type one word..." autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="answer-feedback" />
+                    <button class="submit-button" type="submit"><span>DROP IT IN</span><span class="submit-jp" lang="ja">いれる</span><span class="submit-arrow" aria-hidden="true">➜</span></button>
+                  </div>
+                  <p class="answer-feedback" id="answer-feedback" aria-live="polite">Small spelling slips are okay. Keep trying until time runs out!</p>
+                </form>
+                <div class="question-actions">
+                  <button id="pass-button" class="pass-button" type="button"><span>PASS</span><span lang="ja">パスする</span><span class="pass-arrow" aria-hidden="true">→</span></button>
+                  <span class="retry-note"><span class="retry-icon">↻</span> UNLIMITED TRIES <span lang="ja">何回でもOK</span></span>
+                </div>
+              </article>
+
+              <div class="tier-legend">
+                <div class="legend-heading"><span>WORD RARITY</span><span lang="ja">レア度</span><i>·</i><span>HIGHER RARITY = MORE POINTS</span></div>
+                <div class="tier-list" id="tier-list"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen results-screen" id="results-screen" aria-labelledby="results-title" hidden>
+          <div class="results-header">
+            <p class="eyebrow"><span class="eyebrow-star">✦</span> YOU DID IT! <span lang="ja">おつかれさま！</span></p>
+            <h1 id="results-title">GACHA <span>COMPLETE!</span></h1>
+            <div class="final-score"><span>FINAL SCORE</span><b id="final-score">0</b><span>POINTS</span></div>
+            <p class="results-mode" id="results-mode"></p>
+          </div>
+          <div class="results-board">
+            <div class="results-collection">
+              <div class="results-section-title"><span>YOUR NEW FRIENDS</span><span lang="ja">あつめたキャラクター</span></div>
+              <div class="result-friends" id="result-friends"></div>
+            </div>
+            <div class="round-recap">
+              <div class="results-section-title"><span>YOUR WORD JOURNEY</span><span lang="ja">ことばのたび</span></div>
+              <div class="round-recap-list" id="round-recap-list"></div>
+            </div>
+          </div>
+          <div class="review-note" id="review-note" hidden></div>
+          <button class="play-again-button" id="play-again" type="button"><span>PLAY AGAIN</span><span lang="ja">もう一度あそぶ</span><span aria-hidden="true">↻</span></button>
+        </section>
+      </main>
+
+      <footer class="site-footer"><span>MADE FOR BIG IDEAS & LITTLE WORDS</span><span class="footer-star">✦</span><span lang="ja">たのしく英単語をおぼえよう</span></footer>
+    </div>
+
+    <div class="reveal-backdrop" id="reveal-backdrop" hidden>
+      <section class="reveal-card" id="reveal-card" role="dialog" aria-modal="true" aria-labelledby="reveal-title">
+        <div class="reveal-sparkle reveal-sparkle-a">✦</div><div class="reveal-sparkle reveal-sparkle-b">✧</div>
+        <div class="reveal-topline"><span id="reveal-round">ROUND 1</span><span class="reveal-stars">✦ ✦ ✦</span></div>
+        <div class="reveal-capsule-wrap"><div class="reveal-capsule" id="reveal-capsule"><div class="capsule-top"></div><div class="capsule-bottom"></div><div class="capsule-seam"></div></div><div class="reveal-burst" id="reveal-burst">✦</div><img class="reveal-character" id="reveal-character" src="" alt="" /></div>
+        <div class="reveal-rarity" id="reveal-rarity">COMMON</div>
+        <div class="reveal-word-wrap"><p class="reveal-word-label" id="reveal-word-label">YOUR WORD</p><h2 id="reveal-title">Apple</h2><p class="reveal-translation" id="reveal-translation" lang="ja">りんご</p></div>
+        <div class="reveal-score"><img src="./public/assets/coin.png" alt="" /><span id="reveal-score-value">+200</span><span>POINTS!</span></div>
+        <button class="next-button" id="next-button" type="button"><span id="next-button-label">NEXT QUESTION</span><span lang="ja">つぎのおだい</span><span aria-hidden="true">➜</span></button>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
