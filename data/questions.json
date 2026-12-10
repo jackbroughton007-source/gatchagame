@@ -1,0 +1,140 @@
+[
+  {
+    "id": "fruit",
+    "category": "FRUIT",
+    "promptEn": "Name a fruit, including one often used as a vegetable",
+    "promptJa": "果物を1つ言おう（野菜として使うものもOK）",
+    "answers": [
+      {"word":"apple","ja":"りんご","tier":"common"},
+      {"word":"banana","ja":"バナナ","tier":"common"},
+      {"word":"orange","ja":"オレンジ","tier":"common"},
+      {"word":"grape","ja":"ぶどう","tier":"common","aliases":["grapes"]},
+      {"word":"strawberry","ja":"いちご","tier":"common"},
+      {"word":"watermelon","ja":"すいか","tier":"common"},
+      {"word":"peach","ja":"もも","tier":"uncommon"},
+      {"word":"pear","ja":"なし","tier":"uncommon"},
+      {"word":"pineapple","ja":"パイナップル","tier":"uncommon"},
+      {"word":"melon","ja":"メロン","tier":"uncommon"},
+      {"word":"lemon","ja":"レモン","tier":"uncommon"},
+      {"word":"cherry","ja":"さくらんぼ","tier":"uncommon","aliases":["cherries"]},
+      {"word":"mango","ja":"マンゴー","tier":"rare"},
+      {"word":"kiwi","ja":"キウイ","tier":"rare","aliases":["kiwifruit"]},
+      {"word":"blueberry","ja":"ブルーベリー","tier":"rare"},
+      {"word":"coconut","ja":"ココナッツ","tier":"rare"},
+      {"word":"plum","ja":"すもも","tier":"rare"},
+      {"word":"avocado","ja":"アボカド","tier":"superRare"},
+      {"word":"papaya","ja":"パパイヤ","tier":"superRare"},
+      {"word":"grapefruit","ja":"グレープフルーツ","tier":"superRare"},
+      {"word":"pomegranate","ja":"ザクロ","tier":"superRare"},
+      {"word":"dragon fruit","ja":"ドラゴンフルーツ","tier":"legendary"},
+      {"word":"lychee","ja":"ライチ","tier":"legendary","aliases":["litchi"]},
+      {"word":"persimmon","ja":"かき","tier":"legendary"},
+      {"word":"yuzu","ja":"ゆず","tier":"legendary"},
+      {"word":"durian","ja":"ドリアン","tier":"legendary"},
+      {"word":"fig","ja":"いちじく","tier":"legendary"},
+      {"word":"raspberry","ja":"ラズベリー","tier":"superRare"},
+      {"word":"blackberry","ja":"ブラックベリー","tier":"superRare"},
+      {"word":"passion fruit","ja":"パッションフルーツ","tier":"legendary"},
+      {"word":"guava","ja":"グアバ","tier":"legendary"},
+      {"word":"jackfruit","ja":"ジャックフルーツ","tier":"legendary"},
+      {"word":"tomato","ja":"トマト","tier":"rare"},
+      {"word":"cucumber","ja":"きゅうり","tier":"rare"},
+      {"word":"pumpkin","ja":"かぼちゃ","tier":"rare"},
+      {"word":"bell pepper","ja":"ピーマン","tier":"rare","aliases":["sweet pepper","capsicum","pepper"]},
+      {"word":"eggplant","ja":"なす","tier":"rare","aliases":["aubergine"]},
+      {"word":"zucchini","ja":"ズッキーニ","tier":"superRare","aliases":["courgette"]},
+      {"word":"squash","ja":"かぼちゃ類","tier":"superRare"},
+      {"word":"okra","ja":"オクラ","tier":"superRare"},
+      {"word":"corn","ja":"とうもろこし","tier":"rare","aliases":["maize"]},
+      {"word":"green bean","ja":"さやいんげん","tier":"superRare","aliases":["green beans"]},
+      {"word":"olive","ja":"オリーブ","tier":"rare"},
+      {"word":"mandarin","ja":"みかん","tier":"uncommon","aliases":["mandarin orange","tangerine","satsuma","clementine"]},
+      {"word":"lime","ja":"ライム","tier":"rare"},
+      {"word":"cantaloupe","ja":"赤肉メロン","tier":"superRare"},
+      {"word":"honeydew melon","ja":"青肉メロン","tier":"superRare","aliases":["honeydew"]},
+      {"word":"apricot","ja":"あんず","tier":"superRare"},
+      {"word":"nectarine","ja":"ネクタリン","tier":"legendary"},
+      {"word":"cranberry","ja":"クランベリー","tier":"superRare"},
+      {"word":"date","ja":"デーツ","tier":"superRare"},
+      {"word":"star fruit","ja":"スターフルーツ","tier":"legendary","aliases":["carambola"]},
+      {"word":"mulberry","ja":"桑の実","tier":"legendary"}
+    ]
+  },
+  {
+    "id": "animal",
+    "category": "ANIMALS",
+    "promptEn": "Name an animal",
+    "promptJa": "動物を1つ言おう",
+    "answers": [
+      {"word":"dog","ja":"犬","tier":"common"}, {"word":"cat","ja":"猫","tier":"common"}, {"word":"rabbit","ja":"うさぎ","tier":"common","aliases":["bunny"]}, {"word":"bird","ja":"鳥","tier":"common"}, {"word":"fish","ja":"魚","tier":"common"}, {"word":"horse","ja":"馬","tier":"common"}, {"word":"cow","ja":"牛","tier":"common"}, {"word":"pig","ja":"豚","tier":"common"}, {"word":"chicken","ja":"にわとり","tier":"common"}, {"word":"lion","ja":"ライオン","tier":"common"},
+      {"word":"tiger","ja":"トラ","tier":"uncommon"}, {"word":"elephant","ja":"ゾウ","tier":"uncommon"}, {"word":"monkey","ja":"サル","tier":"uncommon"}, {"word":"fox","ja":"キツネ","tier":"uncommon"}, {"word":"panda","ja":"パンダ","tier":"uncommon"}, {"word":"giraffe","ja":"キリン","tier":"uncommon"}, {"word":"dolphin","ja":"イルカ","tier":"uncommon"}, {"word":"whale","ja":"クジラ","tier":"uncommon"}, {"word":"penguin","ja":"ペンギン","tier":"uncommon"}, {"word":"snake","ja":"ヘビ","tier":"uncommon"}, {"word":"frog","ja":"カエル","tier":"uncommon"}, {"word":"duck","ja":"アヒル","tier":"uncommon"},
+      {"word":"koala","ja":"コアラ","tier":"rare"}, {"word":"crocodile","ja":"ワニ","tier":"rare"}, {"word":"shark","ja":"サメ","tier":"rare"}, {"word":"owl","ja":"フクロウ","tier":"rare"}, {"word":"hedgehog","ja":"ハリネズミ","tier":"rare"}, {"word":"squirrel","ja":"リス","tier":"rare"}, {"word":"deer","ja":"シカ","tier":"rare"}, {"word":"bear","ja":"クマ","tier":"common"}, {"word":"zebra","ja":"シマウマ","tier":"rare"}, {"word":"camel","ja":"ラクダ","tier":"rare"}, {"word":"bat","ja":"コウモリ","tier":"rare"}, {"word":"octopus","ja":"タコ","tier":"rare"},
+      {"word":"kangaroo","ja":"カンガルー","tier":"superRare"}, {"word":"raccoon","ja":"アライグマ","tier":"superRare"}, {"word":"butterfly","ja":"チョウ","tier":"superRare"}, {"word":"peacock","ja":"クジャク","tier":"superRare"}, {"word":"chameleon","ja":"カメレオン","tier":"superRare"}, {"word":"otter","ja":"カワウソ","tier":"superRare"}, {"word":"capybara","ja":"カピバラ","tier":"superRare"}, {"word":"sloth","ja":"ナマケモノ","tier":"superRare"}, {"word":"parrot","ja":"オウム","tier":"rare"}, {"word":"jellyfish","ja":"クラゲ","tier":"superRare"}, {"word":"starfish","ja":"ヒトデ","tier":"rare","aliases":["sea star"]}, {"word":"seahorse","ja":"タツノオトシゴ","tier":"superRare"},
+      {"word":"axolotl","ja":"ウーパールーパー","tier":"legendary"}, {"word":"narwhal","ja":"イッカク","tier":"legendary"}, {"word":"platypus","ja":"カモノハシ","tier":"legendary"}, {"word":"pangolin","ja":"センザンコウ","tier":"legendary"}, {"word":"armadillo","ja":"アルマジロ","tier":"legendary"}, {"word":"meerkat","ja":"ミーアキャット","tier":"legendary"}, {"word":"flamingo","ja":"フラミンゴ","tier":"superRare"}, {"word":"wolf","ja":"オオカミ","tier":"rare"}, {"word":"sheep","ja":"羊","tier":"common"}, {"word":"goat","ja":"ヤギ","tier":"uncommon"}, {"word":"turtle","ja":"カメ","tier":"uncommon"}, {"word":"bee","ja":"ハチ","tier":"uncommon"}, {"word":"snail","ja":"カタツムリ","tier":"rare"}, {"word":"crab","ja":"カニ","tier":"uncommon"}
+    ]
+  },
+  {
+    "id": "job",
+    "category": "JOBS",
+    "promptEn": "Name a job",
+    "promptJa": "仕事を1つ言おう",
+    "answers": [
+      {"word":"teacher","ja":"先生","tier":"common"}, {"word":"doctor","ja":"医者","tier":"common"}, {"word":"nurse","ja":"看護師","tier":"common"}, {"word":"police officer","ja":"警察官","tier":"common","aliases":["policeman","policewoman","police person"]}, {"word":"firefighter","ja":"消防士","tier":"common","aliases":["fireman"]}, {"word":"cook","ja":"料理人","tier":"common"}, {"word":"farmer","ja":"農家","tier":"common"}, {"word":"singer","ja":"歌手","tier":"common"}, {"word":"actor","ja":"俳優","tier":"common","aliases":["actress"]}, {"word":"driver","ja":"運転手","tier":"common"},
+      {"word":"dentist","ja":"歯医者","tier":"uncommon"}, {"word":"pilot","ja":"パイロット","tier":"uncommon"}, {"word":"baker","ja":"パン職人","tier":"uncommon"}, {"word":"artist","ja":"芸術家","tier":"uncommon"}, {"word":"scientist","ja":"科学者","tier":"uncommon"}, {"word":"astronaut","ja":"宇宙飛行士","tier":"uncommon"}, {"word":"engineer","ja":"エンジニア","tier":"uncommon"}, {"word":"programmer","ja":"プログラマー","tier":"uncommon"}, {"word":"photographer","ja":"写真家","tier":"uncommon"}, {"word":"veterinarian","ja":"獣医","tier":"uncommon","aliases":["vet"]},
+      {"word":"mechanic","ja":"整備士","tier":"rare"}, {"word":"librarian","ja":"図書館司書","tier":"rare"}, {"word":"hairdresser","ja":"美容師","tier":"rare","aliases":["hairstylist"]}, {"word":"cashier","ja":"レジ係","tier":"rare"}, {"word":"coach","ja":"コーチ","tier":"rare"}, {"word":"musician","ja":"音楽家","tier":"rare"}, {"word":"carpenter","ja":"大工","tier":"rare"}, {"word":"gardener","ja":"庭師","tier":"rare"}, {"word":"architect","ja":"建築家","tier":"rare"}, {"word":"shopkeeper","ja":"店主","tier":"rare","aliases":["shop keeper"]}, {"word":"waiter","ja":"ウェイター","tier":"uncommon","aliases":["waitress","server"]}, {"word":"builder","ja":"建設作業員","tier":"rare","aliases":["construction worker"]},
+      {"word":"zookeeper","ja":"動物園の飼育員","tier":"superRare","aliases":["zoo keeper"]}, {"word":"flight attendant","ja":"客室乗務員","tier":"superRare","aliases":["stewardess","steward"]}, {"word":"detective","ja":"探偵","tier":"superRare"}, {"word":"chef","ja":"シェフ","tier":"superRare"}, {"word":"translator","ja":"翻訳者","tier":"superRare"}, {"word":"fashion designer","ja":"ファッションデザイナー","tier":"superRare"}, {"word":"journalist","ja":"記者","tier":"superRare"}, {"word":"post office worker","ja":"郵便局員","tier":"rare","aliases":["postman","mail carrier"]},
+      {"word":"archaeologist","ja":"考古学者","tier":"legendary"}, {"word":"game developer","ja":"ゲーム開発者","tier":"legendary"}, {"word":"marine biologist","ja":"海洋生物学者","tier":"legendary"}, {"word":"animator","ja":"アニメーター","tier":"legendary"}, {"word":"beekeeper","ja":"養蜂家","tier":"legendary"}, {"word":"plumber","ja":"配管工","tier":"rare"}, {"word":"painter","ja":"画家","tier":"uncommon"}, {"word":"writer","ja":"作家","tier":"uncommon"}, {"word":"dentist assistant","ja":"歯科助手","tier":"legendary"}
+    ]
+  },
+  {
+    "id": "sport",
+    "category": "SPORTS",
+    "promptEn": "Name a sport",
+    "promptJa": "スポーツを1つ言おう",
+    "answers": [
+      {"word":"soccer","ja":"サッカー","tier":"common","aliases":["football"]}, {"word":"baseball","ja":"野球","tier":"common"}, {"word":"basketball","ja":"バスケットボール","tier":"common"}, {"word":"tennis","ja":"テニス","tier":"common"}, {"word":"swimming","ja":"水泳","tier":"common","aliases":["swim"]}, {"word":"volleyball","ja":"バレーボール","tier":"common"}, {"word":"badminton","ja":"バドミントン","tier":"common"},
+      {"word":"table tennis","ja":"卓球","tier":"uncommon","aliases":["ping pong","ping-pong"]}, {"word":"running","ja":"ランニング","tier":"uncommon","aliases":["track and field","athletics"]}, {"word":"skiing","ja":"スキー","tier":"uncommon"}, {"word":"golf","ja":"ゴルフ","tier":"uncommon"}, {"word":"rugby","ja":"ラグビー","tier":"uncommon"}, {"word":"boxing","ja":"ボクシング","tier":"uncommon"}, {"word":"gymnastics","ja":"体操","tier":"uncommon"}, {"word":"judo","ja":"柔道","tier":"uncommon"}, {"word":"skating","ja":"スケート","tier":"uncommon"},
+      {"word":"surfing","ja":"サーフィン","tier":"rare"}, {"word":"skateboarding","ja":"スケートボード","tier":"rare"}, {"word":"bowling","ja":"ボウリング","tier":"rare"}, {"word":"karate","ja":"空手","tier":"rare"}, {"word":"wrestling","ja":"レスリング","tier":"rare"}, {"word":"archery","ja":"アーチェリー","tier":"rare"}, {"word":"cycling","ja":"自転車競技","tier":"rare","aliases":["bicycle racing"]}, {"word":"snowboarding","ja":"スノーボード","tier":"rare"}, {"word":"climbing","ja":"クライミング","tier":"rare","aliases":["rock climbing"]}, {"word":"figure skating","ja":"フィギュアスケート","tier":"superRare"},
+      {"word":"fencing","ja":"フェンシング","tier":"superRare"}, {"word":"lacrosse","ja":"ラクロス","tier":"superRare"}, {"word":"handball","ja":"ハンドボール","tier":"superRare"}, {"word":"ice hockey","ja":"アイスホッケー","tier":"superRare"}, {"word":"sumo","ja":"相撲","tier":"superRare","aliases":["sumo wrestling"]}, {"word":"diving","ja":"飛び込み","tier":"superRare"}, {"word":"rowing","ja":"ボート競技","tier":"superRare"}, {"word":"taekwondo","ja":"テコンドー","tier":"superRare"}, {"word":"horseback riding","ja":"乗馬","tier":"superRare","aliases":["horse riding","equestrian"]},
+      {"word":"curling","ja":"カーリング","tier":"legendary"}, {"word":"parkour","ja":"パルクール","tier":"legendary"}, {"word":"bobsledding","ja":"ボブスレー","tier":"legendary","aliases":["bobsleigh"]}, {"word":"canoeing","ja":"カヌー","tier":"legendary","aliases":["canoe"]}, {"word":"synchronized swimming","ja":"アーティスティックスイミング","tier":"legendary","aliases":["artistic swimming"]}, {"word":"marathon","ja":"マラソン","tier":"rare"}, {"word":"ice skating","ja":"アイススケート","tier":"rare"}, {"word":"dodgeball","ja":"ドッジボール","tier":"uncommon"}, {"word":"karate","ja":"空手","tier":"rare"}
+    ]
+  },
+  {
+    "id": "breakfast",
+    "category": "BREAKFAST FOOD",
+    "promptEn": "Name something you might eat for breakfast",
+    "promptJa": "朝ごはんに食べるものを1つ言おう",
+    "answers": [
+      {"word":"bread","ja":"パン","tier":"common"}, {"word":"rice","ja":"ごはん","tier":"common"}, {"word":"egg","ja":"卵","tier":"common","aliases":["eggs"]}, {"word":"toast","ja":"トースト","tier":"common"}, {"word":"cereal","ja":"シリアル","tier":"common"}, {"word":"milk","ja":"牛乳","tier":"common"}, {"word":"banana","ja":"バナナ","tier":"common"}, {"word":"orange juice","ja":"オレンジジュース","tier":"common"}, {"word":"rice ball","ja":"おにぎり","tier":"common","aliases":["onigiri"]}, {"word":"pancakes","ja":"パンケーキ","tier":"common","aliases":["pancake"]},
+      {"word":"yogurt","ja":"ヨーグルト","tier":"uncommon","aliases":["yoghurt"]}, {"word":"bacon","ja":"ベーコン","tier":"uncommon"}, {"word":"sausage","ja":"ソーセージ","tier":"uncommon"}, {"word":"oatmeal","ja":"オートミール","tier":"uncommon","aliases":["porridge oats"]}, {"word":"miso soup","ja":"みそ汁","tier":"uncommon"}, {"word":"natto","ja":"納豆","tier":"uncommon"}, {"word":"croissant","ja":"クロワッサン","tier":"uncommon"}, {"word":"sandwich","ja":"サンドイッチ","tier":"uncommon"}, {"word":"fruit","ja":"果物","tier":"uncommon"}, {"word":"scrambled eggs","ja":"スクランブルエッグ","tier":"uncommon"}, {"word":"waffle","ja":"ワッフル","tier":"uncommon","aliases":["waffles"]},
+      {"word":"porridge","ja":"おかゆ","tier":"rare","aliases":["rice porridge"]}, {"word":"soup","ja":"スープ","tier":"rare"}, {"word":"grilled fish","ja":"焼き魚","tier":"rare"}, {"word":"boiled egg","ja":"ゆで卵","tier":"rare"}, {"word":"salad","ja":"サラダ","tier":"rare"}, {"word":"bagel","ja":"ベーグル","tier":"rare"}, {"word":"sweet potato","ja":"さつまいも","tier":"rare"}, {"word":"tofu","ja":"豆腐","tier":"rare"}, {"word":"hash browns","ja":"ハッシュドポテト","tier":"rare"}, {"word":"omelet","ja":"オムレツ","tier":"rare","aliases":["omelette"]},
+      {"word":"french toast","ja":"フレンチトースト","tier":"superRare"}, {"word":"muffin","ja":"マフィン","tier":"superRare"}, {"word":"granola","ja":"グラノーラ","tier":"superRare"}, {"word":"steamed bun","ja":"蒸しパン","tier":"superRare","aliases":["mantou"]}, {"word":"dumpling","ja":"ぎょうざ","tier":"superRare","aliases":["dumplings"]}, {"word":"baguette","ja":"バゲット","tier":"superRare"}, {"word":"avocado toast","ja":"アボカドトースト","tier":"superRare"}, {"word":"pancake","ja":"パンケーキ","tier":"common","aliases":["hotcake"]},
+      {"word":"tamago kake gohan","ja":"卵かけご飯","tier":"legendary","aliases":["tkg"]}, {"word":"tamagoyaki","ja":"卵焼き","tier":"legendary"}, {"word":"breakfast burrito","ja":"ブレックファストブリトー","tier":"legendary"}, {"word":"congee","ja":"中華風おかゆ","tier":"legendary"}, {"word":"shakshuka","ja":"シャクシュカ","tier":"legendary"}, {"word":"muesli","ja":"ミューズリー","tier":"legendary"}, {"word":"jam","ja":"ジャム","tier":"uncommon"}, {"word":"cheese","ja":"チーズ","tier":"uncommon"}, {"word":"coffee","ja":"コーヒー","tier":"uncommon"}, {"word":"tea","ja":"お茶","tier":"uncommon"}, {"word":"apple","ja":"りんご","tier":"common"}
+    ]
+  },
+  {
+    "id": "classroom",
+    "category": "CLASSROOM THINGS",
+    "promptEn": "Name something you find in a classroom",
+    "promptJa": "教室にあるものを1つ言おう",
+    "answers": [
+      {"word":"pencil","ja":"えんぴつ","tier":"common"}, {"word":"pen","ja":"ペン","tier":"common"}, {"word":"eraser","ja":"消しゴム","tier":"common"}, {"word":"book","ja":"本","tier":"common"}, {"word":"notebook","ja":"ノート","tier":"common"}, {"word":"desk","ja":"机","tier":"common"}, {"word":"chair","ja":"いす","tier":"common"}, {"word":"ruler","ja":"定規","tier":"common"}, {"word":"backpack","ja":"リュック","tier":"common","aliases":["school bag","book bag"]}, {"word":"whiteboard","ja":"ホワイトボード","tier":"common"}, {"word":"marker","ja":"マーカー","tier":"common"}, {"word":"textbook","ja":"教科書","tier":"common"}, {"word":"chalk","ja":"チョーク","tier":"common"}, {"word":"clock","ja":"時計","tier":"common"},
+      {"word":"scissors","ja":"はさみ","tier":"uncommon"}, {"word":"glue","ja":"のり","tier":"uncommon"}, {"word":"paper","ja":"紙","tier":"uncommon"}, {"word":"crayon","ja":"クレヨン","tier":"uncommon","aliases":["crayons"]}, {"word":"colored pencil","ja":"色えんぴつ","tier":"uncommon","aliases":["color pencil","colour pencil"]}, {"word":"pencil case","ja":"筆箱","tier":"uncommon","aliases":["pencil box"]}, {"word":"calculator","ja":"電卓","tier":"uncommon"}, {"word":"dictionary","ja":"辞書","tier":"uncommon"}, {"word":"computer","ja":"コンピューター","tier":"uncommon"}, {"word":"laptop","ja":"ノートパソコン","tier":"uncommon"}, {"word":"map","ja":"地図","tier":"uncommon"}, {"word":"projector","ja":"プロジェクター","tier":"uncommon"}, {"word":"folder","ja":"ファイル","tier":"uncommon"}, {"word":"tape","ja":"テープ","tier":"uncommon"},
+      {"word":"globe","ja":"地球儀","tier":"rare"}, {"word":"protractor","ja":"分度器","tier":"rare"}, {"word":"compass","ja":"コンパス","tier":"rare"}, {"word":"stapler","ja":"ホッチキス","tier":"rare"}, {"word":"highlighter","ja":"蛍光ペン","tier":"rare"}, {"word":"pencil sharpener","ja":"鉛筆削り","tier":"rare","aliases":["sharpener"]}, {"word":"paper clip","ja":"クリップ","tier":"rare","aliases":["paperclip"]}, {"word":"bulletin board","ja":"掲示板","tier":"rare","aliases":["notice board"]}, {"word":"calendar","ja":"カレンダー","tier":"rare"}, {"word":"printer","ja":"プリンター","tier":"rare"}, {"word":"tablet","ja":"タブレット","tier":"rare"}, {"word":"whiteboard eraser","ja":"ホワイトボード消し","tier":"rare","aliases":["board eraser"]},
+      {"word":"headphones","ja":"ヘッドホン","tier":"superRare","aliases":["headphones"]}, {"word":"keyboard","ja":"キーボード","tier":"superRare"}, {"word":"computer mouse","ja":"マウス","tier":"superRare","aliases":["mouse"]}, {"word":"flashcards","ja":"単語カード","tier":"superRare","aliases":["flash cards","flashcard"]}, {"word":"microscope","ja":"顕微鏡","tier":"superRare"}, {"word":"magnifying glass","ja":"虫眼鏡","tier":"superRare"}, {"word":"speaker","ja":"スピーカー","tier":"superRare"}, {"word":"easel","ja":"イーゼル","tier":"superRare"}, {"word":"abacus","ja":"そろばん","tier":"legendary"}, {"word":"skeleton model","ja":"骨格模型","tier":"legendary"}, {"word":"beaker","ja":"ビーカー","tier":"legendary"}, {"word":"3d printer","ja":"3Dプリンター","tier":"legendary"}, {"word":"projector screen","ja":"スクリーン","tier":"rare"}, {"word":"whiteboard","ja":"ホワイトボード","tier":"common"}
+    ]
+  },
+  {
+    "id": "travel",
+    "category": "WAYS TO TRAVEL",
+    "promptEn": "Name a way to travel",
+    "promptJa": "移動する方法を1つ言おう",
+    "answers": [
+      {"word":"car","ja":"車","tier":"common"}, {"word":"bus","ja":"バス","tier":"common"}, {"word":"train","ja":"電車","tier":"common"}, {"word":"bicycle","ja":"自転車","tier":"common","aliases":["bike"]}, {"word":"airplane","ja":"飛行機","tier":"common","aliases":["plane"]}, {"word":"walk","ja":"歩く","tier":"common","aliases":["walking","on foot"]}, {"word":"taxi","ja":"タクシー","tier":"common","aliases":["cab"]}, {"word":"boat","ja":"ボート","tier":"common"}, {"word":"ship","ja":"船","tier":"common"}, {"word":"subway","ja":"地下鉄","tier":"common","aliases":["metro"]},
+      {"word":"motorcycle","ja":"オートバイ","tier":"uncommon","aliases":["motorbike"]}, {"word":"truck","ja":"トラック","tier":"uncommon"}, {"word":"scooter","ja":"スクーター","tier":"uncommon"}, {"word":"ferry","ja":"フェリー","tier":"uncommon"}, {"word":"helicopter","ja":"ヘリコプター","tier":"uncommon"}, {"word":"van","ja":"バン","tier":"uncommon"}, {"word":"school bus","ja":"スクールバス","tier":"uncommon"}, {"word":"tram","ja":"路面電車","tier":"uncommon","aliases":["streetcar"]}, {"word":"bullet train","ja":"新幹線","tier":"uncommon","aliases":["shinkansen"]}, {"word":"skateboard","ja":"スケートボード","tier":"uncommon"}, {"word":"horse","ja":"馬","tier":"uncommon","aliases":["horseback"]},
+      {"word":"sailboat","ja":"ヨット","tier":"rare","aliases":["sailing boat"]}, {"word":"canoe","ja":"カヌー","tier":"rare","aliases":["canoeing"]}, {"word":"kayak","ja":"カヤック","tier":"rare","aliases":["kayaking"]}, {"word":"cable car","ja":"ケーブルカー","tier":"rare"}, {"word":"monorail","ja":"モノレール","tier":"rare"}, {"word":"hot air balloon","ja":"熱気球","tier":"rare"}, {"word":"sled","ja":"そり","tier":"rare","aliases":["sledge"]}, {"word":"rickshaw","ja":"人力車","tier":"rare"}, {"word":"gondola","ja":"ゴンドラ","tier":"rare"}, {"word":"roller skates","ja":"ローラースケート","tier":"rare","aliases":["rollerblades"]},
+      {"word":"dog sled","ja":"犬ぞり","tier":"superRare","aliases":["dogsled"]}, {"word":"hovercraft","ja":"ホバークラフト","tier":"superRare"}, {"word":"seaplane","ja":"水上飛行機","tier":"superRare"}, {"word":"blimp","ja":"飛行船","tier":"superRare","aliases":["airship"]}, {"word":"tuk tuk","ja":"トゥクトゥク","tier":"superRare","aliases":["tuk-tuk"]}, {"word":"unicycle","ja":"一輪車","tier":"superRare"}, {"word":"snowmobile","ja":"スノーモービル","tier":"superRare"}, {"word":"rocket","ja":"ロケット","tier":"superRare"}, {"word":"wheelchair","ja":"車いす","tier":"uncommon"}, {"word":"escalator","ja":"エスカレーター","tier":"rare"},
+      {"word":"zipline","ja":"ジップライン","tier":"legendary","aliases":["zip line"]}, {"word":"toboggan","ja":"トボガンぞり","tier":"legendary"}, {"word":"rickshaw","ja":"人力車","tier":"rare"}, {"word":"walking","ja":"歩く","tier":"common","aliases":["walk"]}, {"word":"spaceship","ja":"宇宙船","tier":"legendary","aliases":["space ship"]}, {"word":"canoe","ja":"カヌー","tier":"rare"}
+    ]
+  }
+]
