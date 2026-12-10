@@ -160,7 +160,14 @@
         <div class="reveal-rarity" id="reveal-rarity">COMMON</div>
         <div class="reveal-word-wrap"><p class="reveal-word-label" id="reveal-word-label">YOUR WORD</p><h2 id="reveal-title">Apple</h2><p class="reveal-translation" id="reveal-translation" lang="ja">りんご</p></div>
         <div class="reveal-score"><img src="./public/assets/coin.png" alt="" /><span id="reveal-score-value">+200</span><span>POINTS!</span></div>
-        <button class="next-button" id="next-button" type="button"><span id="next-button-label">NEXT QUESTION</span><span lang="ja">つぎのおだい</span><span aria-hidden="true">➜</span></button>
+        <section class="more-words" id="more-words" aria-label="More words in this category" hidden>
+          <div class="more-words-heading">MORE WORDS IN THIS CATEGORY <span lang="ja">ほかの ことば</span></div>
+          <div class="more-words-list" id="more-words-list"></div>
+        </section>
+        <div class="reveal-actions">
+          <button class="stop-button" id="stop-button" type="button"><span>STOP</span><span lang="ja">おわり</span></button>
+          <button class="next-button" id="next-button" type="button"><span id="next-button-label">NEXT QUESTION</span><span lang="ja">つぎのおだい</span><span aria-hidden="true">➜</span></button>
+        </div>
       </section>
     </div>
 

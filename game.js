@@ -270,6 +270,7 @@ function showReveal(record) {
   $("#reveal-score-value").textContent = "+" + record.points;
   $("#reveal-score-value").parentElement.lastElementChild.textContent = "POINTS";
   $("#next-button-label").textContent = currentIndex === currentQuestions.length - 1 ? "SEE YOUR RESULTS" : "NEXT QUESTION";
+  renderMoreWords(record);
   if (tier) {
     revealCharacter.src = tier.character;
     revealCharacter.alt = tier.label + " character";
@@ -292,6 +293,22 @@ function showReveal(record) {
   $("#next-button").focus({ preventScroll: true });
 }
 
+function renderMoreWords(record) {
+  const panel = $("#more-words");
+  const list = $("#more-words-list");
+  const rarityOrder = RARITIES.map((tier) => tier.key).reverse();
+  const currentWord = record.answer ? normalize(record.answer.word) : "";
+  const alternatives = record.question.answers
+    .filter((answer) => normalize(answer.word) !== currentWord)
+    .sort((left, right) => rarityOrder.indexOf(left.tier) - rarityOrder.indexOf(right.tier))
+    .slice(0, 3);
+  list.innerHTML = alternatives.map((answer) => {
+    const tier = tierFor(answer.tier);
+    return '<div class="more-word-row" style="--tier-color:' + tier.color + '"><span class="more-word-tier">' + escapeHtml(tier.label) + '</span><span class="more-word-name">' + escapeHtml(answer.word) + '</span><span class="more-word-ja" lang="ja">' + escapeHtml(answer.ja || "") + '</span></div>';
+  }).join("");
+  panel.hidden = alternatives.length === 0;
+}
+
 function goNext() {
   revealBackdrop.hidden = true;
   currentIndex += 1;
@@ -302,6 +319,13 @@ function goNext() {
   }
   setScreen(playScreen);
   renderQuestion();
+}
+
+function stopAfterReveal() {
+  revealBackdrop.hidden = true;
+  clearInterval(timerId);
+  renderResults();
+  setScreen(resultsScreen);
 }
 
 function renderResults() {
@@ -427,6 +451,7 @@ document.querySelectorAll("[data-mode]").forEach((button) => button.addEventList
 answerForm.addEventListener("submit", submitAnswer);
 $("#pass-button").addEventListener("click", passQuestion);
 $("#next-button").addEventListener("click", goNext);
+$("#stop-button").addEventListener("click", stopAfterReveal);
 $("#play-again").addEventListener("click", () => startGame(currentMode));
 $("#sound-toggle").addEventListener("click", (event) => {
   soundEnabled = !soundEnabled;
