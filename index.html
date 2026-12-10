@@ -1,188 +1,1010 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f8f0de" />
-    <meta name="description" content="A classroom vocabulary game with a gacha-machine twist." />
-    <title>Gacha Word Quest</title>
-    <link rel="stylesheet" href="./styles.css" />
-    <script defer src="./game.js"></script>
-  </head>
-  <body>
-    <div class="site-shell">
-      <header class="topbar">
-        <a class="brand" href="#home" aria-label="Gacha Word Quest home">
-          <span class="brand-mark">★</span>
-          <span>GACHA <b>WORD QUEST</b></span>
-        </a>
-        <div class="topbar-right">
-          <span class="edition-tag">ENGLISH CLASS · 英語の時間</span>
-          <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Toggle sound effects">
-            <span aria-hidden="true">♫</span><span class="sound-label">SOUND OFF</span>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TobuKaba — Kanji Writing SRS</title>
+
+<link rel="icon" href="data:,">
+
+<link rel="stylesheet" href="styles.css?v=retry-queue-breakdown-1">
+
+</head>
+
+<body>
+
+<header class="site-hero">
+  <div class="hero-navigation" id="heroNavigation" hidden>
+    <div class="hero-navigation-inner">
+      <nav class="primary-navigation" aria-label="Primary navigation">
+        <button class="nav-link active" data-page="dashboard" onclick="showPage('dashboard')">Home</button>
+        <button class="nav-link" data-page="quiz" onclick="showPage('quiz')">Study</button>
+        <button class="nav-link" data-page="vocabulary" onclick="showPage('vocabulary')">Vocabulary</button>
+        <button class="nav-link" data-page="statistics" onclick="showPage('statistics')">Progress</button>
+        <button class="nav-link" data-page="journey" onclick="showPage('journey')">Journey</button>
+        <button class="nav-link" data-page="backup" onclick="showPage('backup')">Data</button>
+      </nav>
+      <details class="navigation-account">
+        <summary>Account</summary>
+        <div class="navigation-account-menu">
+          <span class="account-email" id="accountEmail"></span>
+          <span id="syncStatus" class="sync-status" aria-live="polite"></span>
+          <button type="button" onclick="openStudySettings()">Study settings</button>
+          <button type="button" onclick="signOut()">Sign out</button>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow">とぶかば · TobuKaba</p>
+    <h1>TobuKaba</h1>
+    <p class="hero-tagline">A quiet place to learn kanji, one word at a time.</p>
+    <p class="hero-field-note" id="homeFieldNote">A little further, one word at a time.</p>
+  </div>
+  <button type="button" class="season-label" id="seasonToggle" aria-label="Change season"><span class="season-icon" aria-hidden="true"></span><span class="season-name" aria-live="polite">Spring</span><span aria-hidden="true">↻</span></button>
+  <div class="hero-scene" aria-hidden="true">
+    <span class="stars"></span>
+    <span class="sun"></span>
+    <span class="moon"></span>
+    <span class="cloud cloud-one"></span>
+    <span class="cloud cloud-two"></span>
+    <span class="horizon-glow"></span>
+    <svg class="landscape" viewBox="0 0 1440 360" preserveAspectRatio="none" focusable="false">
+      <path class="mountain mountain-back" d="M0 290 C62 279 101 249 156 265 S232 297 294 270 S366 248 414 270 S488 296 552 277 S626 246 684 263 S768 295 836 278 S916 251 981 270 S1070 301 1142 281 S1257 254 1310 272 S1398 288 1440 279 L1440 360 L0 360 Z"/>
+      <path class="landscape-haze" d="M0 293 Q360 270 720 292 T1440 288 L1440 360 L0 360 Z"/>
+      <path class="mountain mountain-front" d="M0 322 C86 305 159 296 241 313 S398 334 479 311 S590 299 675 316 S804 332 901 308 S1043 298 1134 317 S1328 321 1440 302 L1440 360 L0 360 Z"/>
+    </svg>
+    <span class="season-tree"><span class="season-tree-branches"></span><span class="season-tree-canopy"></span><span class="season-tree-detail detail-one"></span><span class="season-tree-detail detail-two"></span></span>
+    <span class="hippo-wrap">
+      <span class="sleep-cloud"></span>
+      <img class="flying-hippo flying-hippo-awake" src="assets/tobukaba-mascot.png" alt="">
+      <img class="flying-hippo flying-hippo-sleeping" id="heroSleepingTobuKaba" src="assets/tobukaba-hero-sleeping.png" alt="">
+      <span class="sleep-marks">z<span>z</span></span>
+    </span>
+  </div>
+</header>
+
+<div id="authView" class="container auth-shell" hidden>
+
+<div class="card">
+<h2>Welcome to Kanji Writing SRS</h2>
+<p>Sign in to keep your vocabulary and progress synced across your devices.</p>
+
+<input id="authEmail" type="email" autocomplete="email" placeholder="Email address">
+<input id="authPassword" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)">
+
+<button class="primary-btn" id="authSignInButton" type="button" onclick="signIn()">Sign in</button>
+<button class="secondary-btn" id="authSignUpButton" type="button" onclick="signUp()">Create account</button>
+<button class="primary-btn" id="authUpdatePasswordButton" type="button" onclick="updatePassword()" hidden>Save new password</button>
+<p><button class="quiet-link-button" id="authResetButton" type="button" onclick="resetPassword()">Forgot password?</button></p>
+<p id="authMessage" class="auth-message" role="status"></p>
+</div>
+
+</div>
+
+<div id="appShell" hidden>
+<div class="container">
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard" class="page active">
+
+<section class="home-study-focus" aria-label="Choose your next study action">
+  <div class="home-study-composition" aria-label="Today’s study">
+    <article class="home-review-destination" id="homeReviewsPanel" aria-labelledby="homeReviewsPanelTitle">
+      <div class="home-destination-illustration home-destination-illustration-reviews" aria-hidden="true">
+        <span class="review-postmark">Home Pond<br><span>とぶかば</span></span>
+        <svg viewBox="0 0 180 35" focusable="false"><path d="M2 26 C38 30 28 5 66 12 S109 37 135 15 S166 7 178 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 5"/></svg>
+      </div>
+      <div class="home-review-copy">
+        <p class="home-destination-label">A NOTE FOR TODAY · <time id="homeNoteDate"></time></p>
+        <h3 id="homeReviewsPanelTitle">Today’s Reviews</h3>
+        <p id="homeReviewsPanelDescription">Your words are ready.</p>
+      </div>
+      <div class="home-review-action">
+        <div class="home-ready-count"><span id="dueWords">0</span><span class="home-ready-label">review cards</span></div>
+        <small id="homeReviewQueueBreakdown" class="home-review-queue-breakdown">0 reviews due · 0 retries</small>
+        <small id="homeReviewsPanelMeta">Your review rhythm is ready when you are.</small>
+        <button class="primary-btn home-study-cta" id="homeReviewCta" onclick="openStudy('reviews')">Start reviews</button>
+      </div>
+    </article>
+
+    <div class="home-lesson-destinations" aria-label="Optional new-word lessons">
+      
+
+      <article class="home-lesson-destination home-lesson-destination-personal" id="homePersonalPanel" aria-labelledby="homePersonalPanelTitle">
+        <div class="home-destination-illustration home-destination-illustration-personal" aria-hidden="true"><span class="personal-word-card personal-word-card-back">語</span><span class="personal-word-card personal-word-card-front">字</span></div>
+        <div class="home-lesson-copy">
+          <p class="home-destination-label">YOUR LIBRARY</p>
+          <h3 id="homePersonalPanelTitle">Learn My Words</h3>
+          <p id="homePersonalPanelDescription">Bring your own vocabulary into review.</p>
+        </div>
+        <div class="home-lesson-detail">
+          <div class="home-lesson-panel-status">
+            <strong id="personalGoalText">0 / 2</strong>
+            <small class="home-goal-status" id="personalGoalStatus">Daily goal</small>
+            <small id="homePersonalNewCount">0 new</small>
+            <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="personalGoalProgress"></div></div>
+          </div>
+          <button class="secondary-btn home-study-cta" id="homePersonalLessonCta" onclick="startLessonSource('personal')">Learn my words</button>
+        </div>
+      </article>
+    </div>
+  </div>
+  <span class="visually-hidden" id="newWords">0</span>
+</section>
+
+<section class="home-journey-forecast-grid" aria-label="Journey and review forecast">
+  <section class="home-journey-card" id="homeJourneyCard" aria-labelledby="homeJourneyTitle" aria-live="polite"></section>
+
+  <section class="home-review-forecast" id="homeReviewForecast" aria-labelledby="homeReviewForecastTitle">
+    <div class="home-review-forecast-heading">
+      <div id="homeReviewForecastLabel">
+        <p class="eyebrow" id="homeReviewForecastEyebrow">REVIEW FORECAST</p>
+        <h3 id="homeReviewForecastTitle">Later today</h3>
+      </div>
+      <p id="homeReviewForecastSummary" role="status" aria-live="polite">No more reviews scheduled for today.</p>
+    </div>
+    <img class="home-review-forecast-active-art" id="homeReviewForecastActiveArt" src="assets/tobukaba-review-forecast.png" alt="TobuKaba holding a review forecast board." hidden>
+    <div class="home-review-forecast-bar" id="homeReviewForecastBar" aria-hidden="true"></div>
+    <div class="home-review-forecast-periods" id="homeReviewForecastPeriods"></div>
+    <div class="home-review-rest" id="homeReviewForecastRest" hidden>
+      <p id="homeReviewForecastNext">No reviews scheduled yet.</p>
+      <img src="assets/tobukaba-forecast-rest.png" alt="TobuKaba relaxing with a newspaper and a warm drink after finishing today’s reviews.">
+    </div>
+    <button class="quiet-link-button review-forecast-more" id="homeReviewForecastMore" type="button" aria-expanded="false" hidden onclick="toggleReviewForecastDetails()"></button>
+  </section>
+</section>
+
+
+
+
+
+<aside class="morning-acknowledgement" id="morningAcknowledgement" hidden aria-live="polite">
+  <span class="morning-acknowledgement-mark" aria-hidden="true"></span>
+  <p id="morningAcknowledgementText"></p>
+  <button type="button" id="dismissMorningAcknowledgement" aria-label="Dismiss morning message">×</button>
+</aside>
+
+<section class="home-learning-summary" aria-labelledby="homeLearningTitle">
+  <div class="home-learning-heading">
+    <div>
+      <p class="eyebrow">YOUR LEARNING</p>
+      <h3 id="homeLearningTitle">At a glance</h3>
+    </div>
+  </div>
+  <div class="home-progress-list">
+    <div class="home-progress-item"><span class="home-progress-value" id="homeReviewsCompleted">0</span><span>Reviews today</span></div>
+    <div class="home-progress-item"><span class="home-progress-value" id="streak">0</span><span>Day streak</span></div>
+    <div class="home-progress-item"><span class="home-progress-value" id="totalWords">0</span><span>Words collected</span></div>
+  </div>
+  <div class="home-care-word" id="homeCareWord">
+    <div class="home-care-label"><span>Needs care</span><small id="homeCareSummary">No words need extra care.</small></div>
+    <div class="home-care-list" id="homeCareList" hidden></div>
+    <button class="quiet-link-button" id="homeCareViewAll" type="button" onclick="openNeedsCareWords()" hidden>View words needing care →</button>
+  </div>
+</section>
+
+<div class="home-secondary">
+  <details class="home-disclosure">
+    <summary><span><strong>Recent practice</strong><small>Your latest days of review.</small></span><span class="disclosure-mark" aria-hidden="true">+</span></summary>
+    <div class="home-disclosure-content" id="dashboardHistory"></div>
+  </details>
+</div>
+
+</section>
+
+
+<!-- ================= QUIZ ================= -->
+
+<section id="quiz" class="page">
+
+<div id="quizStart">
+
+<div class="card study-launcher">
+
+<div class="study-introduction">
+  <div class="study-introduction-copy">
+    <p class="eyebrow">WRITE, REMEMBER, RETURN</p>
+    <h2>Paper Writing Practice</h2>
+
+<p>
+The website will show you the English meaning and hiragana.
+Write the kanji <strong>on paper</strong>.
+</p>
+
+<p>Choose scheduled practice or learn a small set of untouched words.</p>
+  </div>
+  <aside class="study-mascot-encouragement" aria-label="Encouragement from TobuKaba">
+    <img src="assets/tobukaba-mascot2.png" alt="TobuKaba, the flying hippo">
+    <blockquote>“If I can learn to fly, you can learn kanji.”</blockquote>
+  </aside>
+</div>
+
+<div class="study-path-grid">
+  <article class="study-path study-path-reviews">
+    <p class="eyebrow">SCHEDULED PRACTICE</p>
+    <h3>Reviews</h3>
+    <strong id="reviewQueueCount" class="study-path-count">0 words in review queue</strong>
+    <p>Due reviews and words marked Again are shuffled together. A missed word returns later, and every retry must be answered correctly before the session ends.</p>
+    <button class="primary-btn" id="startReviewsButton" onclick="startQuiz('reviews')">Start reviews</button>
+  </article>
+  <article class="study-path study-path-retries">
+    <p class="eyebrow">FOLLOW-UP PRACTICE</p>
+    <h3>Retries</h3>
+    <strong id="retryQueueCount" class="study-path-count">0 retries in review queue</strong>
+    <p>A shortcut to pending retry cards. They are shuffled together; missed retries return later, without another SRS update.</p>
+    <button class="secondary-btn" id="startRetriesButton" onclick="startQuiz('retries')">Start retries</button>
+  </article>
+  
+  <article class="study-path study-path-lessons">
+    <p class="eyebrow">YOUR VOCABULARY</p>
+    <h3>My words</h3>
+    <strong id="personalLessonQueueCount" class="study-path-count">0 of my words ready</strong>
+    <p>Learn untouched words you added yourself or selected from a collection. These Lessons follow your personal-word target.</p>
+    <button class="secondary-btn" id="startPersonalLessonsButton" onclick="startLessonSource('personal')">Learn my words</button>
+  </article>
+</div>
+
+</div>
+
+</div>
+
+
+<div id="quizArea" style="display:none;">
+
+<div class="quiz-card">
+
+<div id="quizCounter"></div>
+
+<div class="quiz-english" id="quizEnglish"></div>
+
+<div class="quiz-hiragana" id="quizHiragana"></div>
+
+
+
+<div class="paper-message">
+Write the kanji on paper now.
+</div>
+
+<div class="review-stage" id="quizProgress"></div>
+
+<div id="quizCategory"></div>
+
+        <div class="lesson-practice-answer" id="lessonPracticeAnswer" hidden aria-live="polite"></div>
+
+        <div class="answer-reveal-area" id="answerRevealArea">
+          <button class="show-answer-btn" id="showAnswerBtn" type="button" aria-label="Reveal the kanji answer" aria-pressed="false">
+            <span class="peek-prompt">Reveal the answer</span>
+            <span class="peek-hint">Press, click, or use Space</span>
           </button>
+          <div class="answer-content" id="kanjiAnswer" aria-live="polite"></div>
         </div>
-      </header>
-
-      <main>
-        <section class="screen home-screen active" id="home-screen" aria-labelledby="home-title">
-          <div class="home-copy">
-            <p class="eyebrow"><span class="eyebrow-star">✦</span> THINK OF A WORD · GET A SURPRISE</p>
-            <h1 id="home-title">READY, SET,<br /><span>GACHA!</span></h1>
-            <p class="home-intro">Read the category. Think together. Drop in a word and see which friend is waiting inside!</p>
-            <p class="home-intro-ja" lang="ja">カテゴリーを読んで、英単語を答えよう！どのキャラクターに会えるかな？</p>
-            <div class="mode-title">HOW DO YOU WANT TO PLAY? <span lang="ja">あそびかた</span></div>
-            <div class="mode-buttons">
-              <button class="mode-card mode-solo" data-mode="solo" type="button">
-                <span class="mode-icon">1P</span>
-                <span class="mode-name">PLAY SOLO</span>
-                <span class="mode-ja" lang="ja">ひとりであそぶ</span>
-                <span class="mode-arrow" aria-hidden="true">↗</span>
-              </button>
-              <button class="mode-card mode-class" data-mode="class" type="button">
-                <span class="mode-icon">クラス</span>
-                <span class="mode-name">PLAY AS A CLASS</span>
-                <span class="mode-ja" lang="ja">クラスであそぶ</span>
-                <span class="mode-arrow" aria-hidden="true">↗</span>
-              </button>
-            </div>
-            <div class="how-to"><span class="how-to-star">✦</span><span><b>7 QUESTIONS</b> <i>·</i> 30 SECONDS EACH <i>·</i> TYPE ONE WORD</span></div>
-            <a class="teacher-link" href="./editor.html"><span aria-hidden="true">✎</span> TEACHER WORD LIST EDITOR <span lang="ja">ことばリストを編集</span></a>
-          </div>
-
-          <div class="home-art" aria-label="The five gacha rarity characters">
-            <div class="hero-caption">YOUR NEW FRIENDS ARE HIDING INSIDE <span>▼</span></div>
-            <div class="friend-lineup" id="friend-lineup"></div>
-            <div class="machine-home-wrap">
-              <div class="machine-shine"></div>
-              <img class="machine-home" src="./public/assets/machine.png" alt="A red and cream gacha capsule machine filled with colorful capsules" />
-              <div class="coin-spark coin-spark-one">✦</div>
-              <div class="coin-spark coin-spark-two">✧</div>
-            </div>
-            <div class="platform-label">THE WORD GACHA <span>★</span></div>
-            <div class="floor-shadow"></div>
-          </div>
-        </section>
-
-        <section class="screen play-screen" id="play-screen" aria-labelledby="question-title" hidden>
-          <div class="game-topline">
-            <div class="game-mode-label"><span class="tiny-star">✦</span><span id="mode-label">CLASS GAME</span><span lang="ja">· クラスでチャレンジ</span></div>
-          <div class="score-chip"><img src="./public/assets/coin.png" alt="" /><span>SCORE</span><b id="score-total">0</b></div>
-          </div>
-
-          <div class="game-layout">
-            <aside class="machine-column" aria-label="Gacha machine">
-              <div class="machine-status"><span class="status-light"></span><span>GACHA MACHINE</span><span class="status-jp" lang="ja">ガチャマシン</span></div>
-              <div class="machine-stage" id="machine-stage">
-                <img class="machine-game" id="machine-image" src="./public/assets/machine.png" alt="" />
-                <div class="machine-glow"></div>
-                <div class="machine-balls" aria-hidden="true">
-                  <i class="gacha-ball ball-blue" style="--ball-x:28.5%;--ball-y:38.4%;--ball-delay:0ms;--ball-speed:.46s"></i>
-                  <i class="gacha-ball ball-blue" style="--ball-x:38%;--ball-y:35.5%;--ball-delay:65ms;--ball-speed:.51s"></i>
-                  <i class="gacha-ball ball-gold" style="--ball-x:48%;--ball-y:32.6%;--ball-delay:120ms;--ball-speed:.43s"></i>
-                  <i class="gacha-ball ball-purple" style="--ball-x:64%;--ball-y:35.5%;--ball-delay:30ms;--ball-speed:.55s"></i>
-                  <i class="gacha-ball ball-pink" style="--ball-x:73%;--ball-y:39.4%;--ball-delay:155ms;--ball-speed:.48s"></i>
-                  <i class="gacha-ball ball-pink" style="--ball-x:36.5%;--ball-y:44.6%;--ball-delay:95ms;--ball-speed:.57s"></i>
-                  <i class="gacha-ball ball-green" style="--ball-x:52.5%;--ball-y:40.3%;--ball-delay:45ms;--ball-speed:.49s"></i>
-                  <i class="gacha-ball ball-gold" style="--ball-x:62.5%;--ball-y:45.5%;--ball-delay:135ms;--ball-speed:.53s"></i>
-                  <i class="gacha-ball ball-purple" style="--ball-x:33%;--ball-y:48.6%;--ball-delay:80ms;--ball-speed:.45s"></i>
-                  <i class="gacha-ball ball-blue" style="--ball-x:49%;--ball-y:50.5%;--ball-delay:175ms;--ball-speed:.56s"></i>
-                </div>
-                <div class="coin-fly" id="coin-fly" aria-hidden="true"><img src="./public/assets/coin.png" alt="" /></div>
-                <div class="pull-capsule" id="pull-capsule" aria-hidden="true"><span></span></div>
-              </div>
-              <div class="machine-footnote"><span>INSERT WORD COIN</span><span class="footnote-jp" lang="ja">ことばコインをいれよう</span></div>
-              <div class="collection-strip" aria-label="Your collected characters">
-                <div class="collection-heading"><span>YOUR FRIENDS</span><span lang="ja">なかまたち</span></div>
-                <div class="collection-slots" id="collection-slots"></div>
-              </div>
-            </aside>
-
-            <section class="question-column">
-              <div class="progress-panel">
-                <div class="round-label"><span id="round-label">ROUND 1 / 7</span><span lang="ja">おだい</span></div>
-                <div class="round-track" id="round-track" aria-label="Question progress"></div>
-              </div>
-
-              <article class="question-card">
-                <div class="question-card-top">
-                  <div class="category-stamp"><span class="stamp-star">✦</span><span id="category-name">FRUIT</span></div>
-                  <div class="timer-box" id="timer-box" aria-live="off">
-                    <span class="timer-icon">◷</span><b id="timer-value">30</b><span class="timer-unit">SEC</span>
-                  </div>
-                </div>
-                <div class="prompt-block">
-                  <p class="prompt-eyebrow">CAN YOU THINK OF ONE?</p>
-                  <h1 id="question-title">Name a fruit</h1>
-                  <p class="prompt-ja" id="question-ja" lang="ja">果物を1つ言おう</p>
-                </div>
-                <form class="answer-form" id="answer-form" autocomplete="off">
-                  <label class="answer-label" for="answer-input"><span>YOUR ANSWER</span><span lang="ja">こたえ</span></label>
-                  <div class="answer-field-wrap">
-                    <span class="input-spark" aria-hidden="true">✦</span>
-                    <input id="answer-input" name="answer" type="text" maxlength="40" placeholder="Type one word..." autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="answer-feedback" />
-                    <button class="submit-button" type="submit"><span>DROP IT IN</span><span class="submit-jp" lang="ja">いれる</span><span class="submit-arrow" aria-hidden="true">➜</span></button>
-                  </div>
-                  <p class="answer-feedback" id="answer-feedback" aria-live="polite">Small spelling slips are okay. Keep trying until time runs out!</p>
-                </form>
-                <div class="question-actions">
-                  <button id="pass-button" class="pass-button" type="button"><span>PASS</span><span lang="ja">パスする</span><span class="pass-arrow" aria-hidden="true">→</span></button>
-                  <span class="retry-note"><span class="retry-icon">↻</span> UNLIMITED TRIES <span lang="ja">何回でもOK</span></span>
-                </div>
-              </article>
-
-              <div class="tier-legend">
-                <div class="legend-heading"><span>WORD RARITY</span><span lang="ja">レア度</span><i>·</i><span>HIGHER RARITY = MORE POINTS</span></div>
-                <div class="tier-list" id="tier-list"></div>
-              </div>
-            </section>
-          </div>
-        </section>
-
-        <section class="screen results-screen" id="results-screen" aria-labelledby="results-title" hidden>
-          <div class="results-header">
-            <p class="eyebrow"><span class="eyebrow-star">✦</span> YOU DID IT! <span lang="ja">おつかれさま！</span></p>
-            <h1 id="results-title">GACHA <span>COMPLETE!</span></h1>
-            <div class="final-score"><span>FINAL SCORE</span><b id="final-score">0</b><span>POINTS</span></div>
-            <p class="results-mode" id="results-mode"></p>
-          </div>
-          <div class="results-board">
-            <div class="results-collection">
-              <div class="results-section-title"><span>YOUR NEW FRIENDS</span><span lang="ja">あつめたキャラクター</span></div>
-              <div class="result-friends" id="result-friends"></div>
-            </div>
-            <div class="round-recap">
-              <div class="results-section-title"><span>YOUR WORD JOURNEY</span><span lang="ja">ことばのたび</span></div>
-              <div class="round-recap-list" id="round-recap-list"></div>
-            </div>
-          </div>
-          <div class="review-note" id="review-note" hidden></div>
-          <button class="play-again-button" id="play-again" type="button"><span>PLAY AGAIN</span><span lang="ja">もう一度あそぶ</span><span aria-hidden="true">↻</span></button>
-        </section>
-      </main>
-
-      <footer class="site-footer"><span>MADE FOR BIG IDEAS & LITTLE WORDS</span><span class="footer-star">✦</span><span lang="ja">たのしく英単語をおぼえよう</span></footer>
-    </div>
-
-    <div class="reveal-backdrop" id="reveal-backdrop" hidden>
-      <section class="reveal-card" id="reveal-card" role="dialog" aria-modal="true" aria-labelledby="reveal-title">
-        <div class="reveal-sparkle reveal-sparkle-a">✦</div><div class="reveal-sparkle reveal-sparkle-b">✧</div>
-        <div class="reveal-topline"><span id="reveal-round">ROUND 1</span><span class="reveal-stars">✦ ✦ ✦</span></div>
-        <div class="reveal-capsule-wrap"><div class="reveal-capsule" id="reveal-capsule"><div class="capsule-top"></div><div class="capsule-bottom"></div><div class="capsule-seam"></div></div><div class="reveal-burst" id="reveal-burst">✦</div><img class="reveal-character" id="reveal-character" src="" alt="" /></div>
-        <div class="reveal-rarity" id="reveal-rarity">COMMON</div>
-        <div class="reveal-word-wrap"><p class="reveal-word-label" id="reveal-word-label">YOUR WORD</p><h2 id="reveal-title">Apple</h2><p class="reveal-translation" id="reveal-translation" lang="ja">りんご</p></div>
-        <div class="reveal-score"><img src="./public/assets/coin.png" alt="" /><span id="reveal-score-value">+200</span><span>POINTS!</span></div>
-        <section class="more-words" id="more-words" aria-label="More words in this category" hidden>
-          <div class="more-words-heading">MORE WORDS IN THIS CATEGORY <span lang="ja">ほかの ことば</span></div>
-          <div class="more-words-list" id="more-words-list"></div>
-        </section>
-        <div class="reveal-actions">
-          <button class="stop-button" id="stop-button" type="button"><span>STOP</span><span lang="ja">おわり</span></button>
-          <button class="next-button" id="next-button" type="button"><span id="next-button-label">NEXT QUESTION</span><span lang="ja">つぎのおだい</span><span aria-hidden="true">➜</span></button>
+        <div class="stroke-order-actions">
+          <button class="secondary-btn stroke-order-toggle" id="strokeOrderButton" type="button" aria-expanded="false" aria-controls="strokeOrderSection" hidden>View stroke order</button>
         </div>
-      </section>
-    </div>
+        <section class="stroke-order-section" id="strokeOrderSection" aria-labelledby="strokeOrderTitle" hidden>
+          <div class="stroke-order-heading">
+            <div>
+              <p class="eyebrow">WRITING GUIDANCE</p>
+              <h3 id="strokeOrderTitle">Stroke order</h3>
+            </div>
+            <button class="stroke-order-close" id="strokeOrderClose" type="button" aria-label="Close stroke-order guidance">Close</button>
+          </div>
+          <p class="stroke-order-status" id="strokeOrderStatus" role="status" aria-live="polite"></p>
+          <div class="stroke-order-list" id="strokeOrderCharacters"></div>
+        </section>
+        <div class="lesson-practice-actions" id="lessonPracticeActions" hidden>
+          <button class="primary-btn" id="lessonPracticeContinue" type="button" onclick="continueLessonToConfirmation()" disabled>Continue to recall check</button>
+        </div>
+        <div class="lesson-round-transition" id="lessonRoundTransition" hidden>
+          <strong>Practice complete</strong>
+          <p>Now try recalling the new words. Their order has been shuffled.</p>
+          <button class="primary-btn" type="button" onclick="startLessonRecallRound()">Start recall checks</button>
+        </div>
+        <div class="lesson-confirmation-actions" id="lessonConfirmationActions" hidden>
+          <button class="secondary-btn lesson-review-again" type="button" onclick="reviewLessonAgain()">Review again</button>
+          <button class="primary-btn lesson-ok" type="button" onclick="completeLesson()">OK</button>
+        </div>
+        <div class="undo-row" id="undoRow">
+          <button class="undo-btn" id="undoButton" type="button" onclick="undoLastRating()" disabled>← Back / Undo last rating</button>
+        </div>
+        <div class="rating-buttons" id="reviewRatingButtons">
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </body>
+<button class="again" onclick="rateWord('again')">
+AGAIN
+<br>
+<small id="ratingAgainHint">Couldn't recall or write it</small>
+</button>
+
+<button class="hard" onclick="rateWord('hard')">
+HARD
+<br>
+<small id="ratingHardHint">Correct, with effort</small>
+</button>
+
+<button class="good" onclick="rateWord('good')">
+GOOD
+<br>
+<small id="ratingGoodHint">Correct</small>
+</button>
+
+<button class="easy" onclick="rateWord('easy')">
+EASY
+<br>
+<small id="ratingEasyHint">Immediate recall</small>
+</button>
+
+</div>
+
+<div class="next-info" id="nextInfo"></div>
+
+</div>
+
+</div>
+
+
+<div id="quizFinished" style="display:none;">
+
+<div class="card quiz-finished-card">
+
+<h2 id="quizFinishedTitle">Review complete</h2>
+
+<p id="quizResult"></p>
+
+<button class="primary-btn" id="nextChunkButton" onclick="startQuiz()">Start next chunk</button>
+
+    <button class="secondary-btn" onclick="showPage('dashboard')">
+Back to Dashboard
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="lesson-goal-modal" id="lessonGoalModal" role="dialog" aria-modal="true" aria-labelledby="lessonGoalModalTitle" aria-describedby="lessonGoalModalMessage" hidden>
+  <div class="lesson-goal-modal-content">
+    <p class="eyebrow">A GENTLE PACE</p>
+    <h2 id="lessonGoalModalTitle">Learn one more?</h2>
+    <p id="lessonGoalModalMessage"></p>
+    <label class="extra-lesson-count-label" for="extraLessonCount">How many new words?</label>
+    <input id="extraLessonCount" class="extra-lesson-count-input" type="number" min="1" max="1" value="1" inputmode="numeric" aria-describedby="extraLessonCountHint">
+    <p class="extra-lesson-count-hint" id="extraLessonCountHint"></p>
+    <div class="lesson-goal-modal-actions">
+      <button class="primary-btn" id="confirmExtraLessonButton" type="button" onclick="confirmExtraLesson()">Learn one more</button>
+      <button class="secondary-btn" type="button" onclick="closeLessonGoalModal()">Not now</button>
+    </div>
+  </div>
+</div>
+
+<div class="study-settings-modal" id="studySettingsModal" role="dialog" aria-modal="true" aria-labelledby="studySettingsTitle" hidden onclick="closeStudySettingsFromBackdrop(event)">
+  <div class="study-settings-modal-content" id="studySettingsCard">
+    <div class="study-settings-modal-heading">
+      <div><p class="eyebrow">ACCOUNT</p><h2 id="studySettingsTitle">Study settings</h2></div>
+      <button class="dialog-close" type="button" aria-label="Close study settings" onclick="closeStudySettings()">&times;</button>
+    </div>
+    <p>Adjust your daily pace and writing guidance.</p>
+    <div class="form-grid">
+      <div><label for="personalDailyGoalInput">My Words per day</label><input id="personalDailyGoalInput" type="number" min="0" max="500" step="1"></div>
+      <div><label for="chunkSizeInput">Session chunk size</label><input id="chunkSizeInput" type="number" min="1" max="100" step="1"></div>
+      <div>
+        <label for="strokeSpeedInput">Stroke animation speed</label>
+        <select id="strokeSpeedInput" onchange="previewStrokeSpeedSetting()">
+          <option value="relaxed">Relaxed</option>
+          <option value="standard">Standard</option>
+          <option value="quick">Quick</option>
+        </select>
+      </div>
+      
+    </div>
+    <p>Daily goals guide your pace rather than limit it. Reviews still appear whenever the SRS says a learned word is due.</p>
+    <p id="plannedLessonTotal">Planned new words per day: 7</p>
+    <p class="lesson-pace-advisory" id="lessonPaceAdvisory" hidden>This pace may create a heavy Review queue over the coming days.</p>
+    <div class="stroke-speed-preview" aria-labelledby="strokeSpeedPreviewTitle">
+      <div>
+        <strong id="strokeSpeedPreviewTitle">Preview 日</strong>
+        <small id="strokeSpeedPreviewStatus" role="status" aria-live="polite">Change the speed to replay the example.</small>
+      </div>
+      <div class="stroke-speed-preview-canvas" id="strokeSpeedPreviewCanvas" aria-hidden="true"></div>
+      <button class="secondary-btn" type="button" onclick="previewStrokeSpeedSetting()">Replay preview</button>
+    </div>
+    <div class="study-settings-actions"><button class="primary-btn" type="button" onclick="saveStudySettings(); closeStudySettings()">Save settings</button><span id="settingsSaved" class="settings-saved" aria-live="polite"></span></div>
+  </div>
+</div>
+
+
+<!-- ================= CURRICULUM ================= -->
+
+
+
+
+<!-- ================= VOCABULARY ================= -->
+
+<section id="vocabulary" class="page">
+
+<div class="page-heading-row">
+  <div>
+    <p class="eyebrow">YOUR LIBRARY</p>
+    <h2>Vocabulary</h2>
+  </div>
+  <div class="vocabulary-heading-actions">
+    <button class="secondary-btn" type="button" onclick="showPage('add')">Add your own word</button>
+    <button class="secondary-btn" id="wordCollectionsToggle" type="button" aria-expanded="false" aria-controls="wordCollectionsPanel" onclick="toggleWordCollections()">Browse word collections</button>
+  </div>
+</div>
+
+<section class="word-collections-panel" id="wordCollectionsPanel" aria-labelledby="wordCollectionsTitle" hidden>
+  <div class="word-collections-intro">
+    <div>
+      <p class="eyebrow">OPTIONAL STARTING POINTS</p>
+      <h3 id="wordCollectionsTitle">Choose words that feel useful to you.</h3>
+      <p>Browse optional collections by level, then add only the words you want to practise writing.</p>
+    </div>
+    <button class="quiet-link-button" type="button" onclick="toggleWordCollections(false)">Close collections</button>
+  </div>
+
+  <div class="word-collection-grid" id="wordCollectionGrid"></div>
+
+  <section class="word-collection-detail" id="wordCollectionDetail" aria-labelledby="activeCollectionTitle" hidden>
+    <div class="word-collection-detail-heading">
+      <div>
+        <p class="eyebrow">STARTER COLLECTION</p>
+        <h3 id="activeCollectionTitle"></h3>
+        <p id="activeCollectionDescription"></p>
+      </div>
+      <button class="quiet-link-button" type="button" onclick="closeWordCollection()">Back to collections</button>
+    </div>
+    <div class="word-collection-tools">
+      <button class="quiet-link-button" type="button" onclick="selectAllCollectionWords()">Select all available</button>
+      <button class="quiet-link-button" type="button" onclick="clearCollectionSelection()">Clear selection</button>
+    </div>
+    <div class="word-collection-list" id="wordCollectionList"></div>
+    <div class="word-collection-selection">
+      <span id="collectionSelectionCount" aria-live="polite">No words selected</span>
+      <button class="primary-btn" id="addSelectedCollectionWords" type="button" onclick="importSelectedCollectionWords()" disabled>Add selected words to Lessons</button>
+    </div>
+    <p class="collection-import-status" id="collectionImportStatus" role="status" aria-live="polite"></p>
+  </section>
+</section>
+
+<div class="card">
+
+<h3>Search & Filter</h3>
+
+<div class="filter-grid">
+
+<label class="visually-hidden" for="searchInput">Search vocabulary</label>
+<input
+type="text"
+id="searchInput"
+placeholder="Search vocabulary"
+oninput="renderVocabulary()"
+>
+
+<label class="visually-hidden" for="categoryFilter">Filter by category</label>
+<select id="categoryFilter" onchange="renderVocabulary()">
+<option value="">All Categories</option>
+</select>
+
+<label class="visually-hidden" for="jlptFilter">Filter by JLPT level</label>
+<select id="jlptFilter" onchange="renderVocabulary()">
+<option value="">All JLPT Levels</option>
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+<option>Unknown</option>
+</select>
+
+<label class="visually-hidden" for="statusFilter">Filter by strength or review status</label>
+<select id="statusFilter" onchange="renderVocabulary()">
+<option value="">All strengths/statuses</option>
+<option value="new">New</option>
+<option value="takeoff">Takeoff</option>
+<option value="climbing">Climbing</option>
+<option value="cruising">Cruising</option>
+<option value="soaring">Soaring</option>
+<option value="due">Due now</option>
+<option value="mistakes">Needs care</option>
+<option value="leech">Problem Words</option>
+</select>
+
+<label class="visually-hidden" for="sortFilter">Sort vocabulary</label>
+<select id="sortFilter" onchange="renderVocabulary()">
+<option value="default">Sort: Default</option>
+<option value="dueSoonest">Next Due: Soonest</option>
+<option value="dueLatest">Next Due: Latest</option>
+<option value="mostMistakes">Most mistakes</option>
+</select>
+
+</div>
+
+</div>
+
+
+<div class="card vocabulary-table-card">
+
+<div class="table-container">
+
+<table>
+
+<colgroup class="vocabulary-columns">
+<col class="vocabulary-column-word">
+<col class="vocabulary-column-meaning">
+<col class="vocabulary-column-progress">
+<col class="vocabulary-column-details">
+<col class="vocabulary-column-actions">
+</colgroup>
+
+<thead>
+
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Strength &amp; review</th>
+<th>Details</th>
+<th>Actions</th>
+</tr>
+
+</thead>
+
+<tbody id="vocabularyTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= KANJI REFERENCE ================= -->
+
+<div class="kanji-reference-dialog" id="kanjiReferenceDialog" role="dialog" aria-modal="true" aria-labelledby="kanjiReferenceTitle" onclick="closeKanjiReferenceFromBackdrop(event)" hidden>
+  <div class="kanji-reference-panel">
+    <button class="kanji-reference-close" id="kanjiReferenceClose" type="button" aria-label="Close kanji reference" onclick="closeKanjiReference()">&times;</button>
+    <div id="kanjiReferenceContent"></div>
+  </div>
+</div>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section id="journey" class="page" hidden>
+  <div class="page-heading-row progress-page-heading"><div><p class="eyebrow">TOBUKABA’S JOURNEY</p><h2 id="journeyPageTitle">Your current journey</h2></div></div>
+  <section class="journey-dedicated" id="journeyDedicated" aria-live="polite"></section>
+</section>
+
+<section id="statistics" class="page">
+
+<div class="page-heading-row progress-page-heading">
+  <div>
+    <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+    <h2>Progress</h2>
+  </div>
+</div>
+
+<section class="vocabulary-strength-panel" aria-labelledby="vocabularyStrengthTitle">
+  <div class="vocabulary-strength-heading">
+    <div>
+      <p class="eyebrow">MEMORY STRENGTH</p>
+      <h3 id="vocabularyStrengthTitle">Vocabulary Strength</h3>
+    </div>
+    <p id="vocabularyStrengthTotal">Each word is counted once by its current SRS strength.</p>
+  </div>
+  <div class="vocabulary-strength-bar" id="vocabularyStrengthBar" role="img" aria-label="No vocabulary words yet"></div>
+  <div class="vocabulary-strength-summary" id="vocabularyStrengthSummary"></div>
+</section>
+
+<section class="learning-garden" id="learningGarden" aria-labelledby="learningGardenTitle">
+  <div class="learning-garden-heading">
+    <div>
+      <p class="eyebrow">HOME POND</p>
+      <h3 id="learningGardenTitle">A pond to return to, with friends met along the way.</h3>
+    </div>
+    <p class="learning-garden-note">Study moves TobuKaba along a fixed journey. New companions can join him here when you discover them.</p>
+  </div>
+
+  <div class="travel-completion" id="travelCompletion" role="status" aria-live="polite" hidden></div>
+
+  <div class="journey-summary" id="travelJourneyView" aria-label="Journey progress"></div>
+
+  <div class="travel-view" id="travelHomeView">
+
+  <div class="learning-garden-scene travel-home-scene" id="learningGardenScene" data-season="spring" data-time="day" role="group" aria-label="TobuKaba resting at the Home Pond with selected companions">
+    <div class="home-pond-environment" id="homePondEnvironment" aria-hidden="true"></div>
+    <div class="home-pond-motion" id="homePondMotion" aria-hidden="true"></div>
+    <img class="home-pond-cape" id="homePondCape" src="assets/home-pond/spring/cape-draped-v3.png" alt="" hidden>
+
+    <div class="pond-visitor-layer" id="pondVisitorLayer" aria-label="Friends visible around the pond"></div>
+
+    <button type="button" class="garden-pond" id="gardenPond" aria-label="Make ripples in the Home Pond"></button>
+    <button type="button" class="garden-tobukaba-button" id="gardenTobuKabaButton" aria-label="Make TobuKaba blink">
+      <img class="garden-resting-tobukaba garden-tobukaba-awake" id="gardenAwakeTobuKaba" src="assets/tobukaba-garden-resting.png" alt="">
+      <img class="garden-resting-tobukaba garden-tobukaba-blink" id="gardenBlinkTobuKaba" src="assets/tobukaba-garden-blink.png" alt="">
+      <img class="garden-resting-tobukaba garden-tobukaba-sleeping" id="gardenSleepingTobuKaba" src="assets/tobukaba-garden-sleeping.png" alt="">
+    </button>
+  </div>
+
+  <div class="garden-plot-controls" id="gardenPlotControls"></div>
+  </div>
+</section>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+<div class="stat-number" id="statLessons">0</div>
+Lessons Completed
+</div>
+
+<div class="stat-card">
+<div class="stat-number" id="statReviews">0</div>
+Total Reviews
+</div>
+
+<div class="stat-card">
+<div class="stat-number" id="statAccuracy">0%</div>
+Successful Ratings
+</div>
+
+<div class="stat-card">
+<div class="stat-number" id="statLongTerm">0</div>
+Soaring Words
+</div>
+
+<div class="stat-card">
+<div class="stat-number" id="statFailures">0</div>
+Total Mistakes
+</div>
+
+</div>
+
+
+<div class="card" id="topFailuresPanel" tabindex="-1">
+
+<h3>Top 10 Most Failed</h3>
+
+<div id="topFailures"></div>
+
+</div>
+
+
+<div class="card">
+
+<h3>Problem Words</h3>
+
+<p>
+Words with 8 or more mistakes are automatically marked as problem words.
+</p>
+
+<div id="leechList"></div>
+
+</div>
+
+
+<div class="card">
+
+<h3>Review History</h3>
+
+<div id="reviewHistory"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= ADD WORD ================= -->
+
+<section id="add" class="page">
+
+<div class="page-heading-row">
+  <div>
+    <p class="eyebrow">VOCABULARY</p>
+    <h2>Add a word</h2>
+  </div>
+  <button class="quiet-link-button" type="button" onclick="showPage('vocabulary')">Back to vocabulary</button>
+</div>
+
+<div class="card">
+
+<div class="form-grid">
+
+<div>
+<label>English</label>
+<input id="newEnglish" placeholder="Certificate">
+</div>
+
+<div>
+<label>Kanji</label>
+<input id="newKanji" placeholder="証明書">
+</div>
+
+<div>
+<label>Hiragana</label>
+<input id="newHiragana" placeholder="しょうめいしょ">
+</div>
+
+<div>
+<label>JLPT Level</label>
+
+<select id="newJLPT">
+
+<option value="Unknown">Unknown</option>
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+
+</select>
+
+</div>
+
+<div>
+<label>Category</label>
+
+<select id="newCategory">
+
+<option selected>No Category</option>
+<option>Daily Life</option>
+<option>Politics</option>
+<option>Environment</option>
+<option>Geography</option>
+<option>School</option>
+<option>Work</option>
+<option>Okinawa</option>
+<option>Travel</option>
+<option>Animals</option>
+<option>Food</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div>
+<label>Part of Speech</label>
+
+<select id="newPOS">
+
+<option>Noun</option>
+<option>Verb</option>
+<option>い-adjective</option>
+<option>な-adjective</option>
+<option>Adverb</option>
+<option>Expression</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+</div>
+
+<br>
+
+<button class="primary-btn" onclick="addWord()">
+Add Word
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= BACKUP ================= -->
+
+<section id="backup" class="page">
+
+<section class="data-page-intro" aria-labelledby="dataPageTitle">
+  <div class="data-page-intro-copy">
+    <p class="eyebrow">YOUR STUDY DATA</p>
+    <h2 id="dataPageTitle">Backup &amp; Data</h2>
+    <p>Keep a spare copy of your words and progress, just in case.</p>
+  </div>
+  <div class="data-backup-mascot">
+    <span class="data-mascot-message" lang="ja">念のため！</span>
+    <img src="assets/tobukaba-backup-mascot.png" alt="">
+  </div>
+</section>
+
+<div class="card">
+
+<h3>Export Backup</h3>
+
+<p>
+Save all vocabulary, SRS progress, statistics and settings
+to a file.
+</p>
+
+<button class="primary-btn" onclick="exportData()">
+Export Backup
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h3>Import Backup</h3>
+
+<p>
+Import a backup file to restore your vocabulary and progress.
+</p>
+
+<input
+type="file"
+id="importFile"
+accept=".json"
+onchange="importData(event)"
+>
+
+</div>
+
+
+<div class="card">
+
+<h3>Reset</h3>
+
+<p>
+This will permanently delete your current vocabulary and progress
+from this browser.
+</p>
+
+<button
+class="primary-btn"
+onclick="resetAll()"
+style="background:#b71c1c;"
+>
+Reset Everything
+</button>
+
+</div>
+
+<details class="card data-attribution">
+<summary><strong>Stroke-order data and licences</strong></summary>
+<p>
+Optional stroke-order guidance uses
+<a href="https://github.com/chanind/hanzi-writer" target="_blank" rel="noopener noreferrer">Hanzi Writer 3.7.3</a>
+under the MIT License and Japanese character data from
+<a href="https://github.com/chanind/hanzi-writer-data-jp/tree/efbea0cb93ba0301475ae92f9d3e512b9e4cd2ca" target="_blank" rel="noopener noreferrer">hanzi-writer-data-jp 0.0.2</a>.
+The Japanese data is separately licensed and is not MIT-licensed.
+</p>
+<ul>
+  <li><a href="licenses/hanzi-writer/LICENSE" target="_blank" rel="noopener noreferrer">Hanzi Writer MIT License</a></li>
+  <li><a href="licenses/hanzi-writer-data-jp/COPYING.txt" target="_blank" rel="noopener noreferrer">Japanese data copyright and provenance notice</a></li>
+  <li><a href="licenses/hanzi-writer-data-jp/ARPHICPL.TXT" target="_blank" rel="noopener noreferrer">Arphic Public License</a></li>
+  <li><a href="licenses/hanzi-writer-data-jp/LGPL.txt" target="_blank" rel="noopener noreferrer">GNU Lesser General Public License</a></li>
+</ul>
+<p>Only the individual public character requested for animation is sent to the data CDN. Account details, vocabulary records, and review results are never included.</p>
+</details>
+
+</section>
+
+</div>
+</div>
+
+
+<!-- ================= EDIT MODAL ================= -->
+
+<div id="editModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+
+<div class="modal-content">
+
+<button class="close dialog-close" type="button" aria-label="Close edit word dialog" onclick="closeEdit()">&times;</button>
+
+<h2 id="editModalTitle">Edit Word</h2>
+
+<input type="hidden" id="editIndex">
+
+<label>English</label>
+<input id="editEnglish">
+
+<br><br>
+
+<label>Kanji</label>
+<input id="editKanji">
+
+<br><br>
+
+<label>Hiragana</label>
+<input id="editHiragana">
+
+<br><br>
+
+<label>JLPT</label>
+
+<select id="editJLPT">
+
+<option>Unknown</option>
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+
+</select>
+
+<br><br>
+
+<label>Category</label>
+
+<select id="editCategory">
+
+<option>No Category</option>
+<option>Daily Life</option>
+<option>Politics</option>
+<option>Environment</option>
+<option>Geography</option>
+<option>School</option>
+<option>Work</option>
+<option>Okinawa</option>
+<option>Travel</option>
+<option>Animals</option>
+<option>Food</option>
+<option>Other</option>
+
+</select>
+
+<br><br>
+
+<label>Part of Speech</label>
+
+<select id="editPOS">
+
+<option>Noun</option>
+<option>Verb</option>
+<option>い-adjective</option>
+<option>な-adjective</option>
+<option>Adverb</option>
+<option>Expression</option>
+<option>Other</option>
+
+</select>
+
+<br><br>
+
+<button class="primary-btn" onclick="saveEdit()">
+Save Changes
+</button>
+
+</div>
+
+</div>
+
+
+<div class="word-progress-modal" id="wordProgressModal" role="dialog" aria-modal="true" aria-labelledby="wordProgressTitle" aria-describedby="wordProgressNote" hidden>
+  <section class="word-progress-card">
+    <button class="dialog-close" id="closeWordProgressModalButton" type="button" aria-label="Close progress options" onclick="closeWordProgressModal()">&times;</button>
+    <p class="eyebrow">VOCABULARY</p>
+    <h2 id="wordProgressTitle">Manage study progress</h2>
+    <p class="word-progress-word" id="wordProgressWord"></p>
+    <p class="word-progress-summary" id="wordProgressSummary"></p>
+    <p class="word-progress-note" id="wordProgressNote"></p>
+    <p class="word-progress-result" id="wordProgressResult" role="status" aria-live="polite"></p>
+    <div class="word-progress-actions">
+      <button class="secondary-btn" id="markWordMasteredButton" type="button" onclick="markWordMastered()">Mark as mastered</button>
+      <button class="quiet-link-button" id="resetWordProgressButton" type="button" onclick="resetWordProgress()">Reset progress</button>
+      <button class="quiet-link-button" type="button" onclick="closeWordProgressModal()">Cancel</button>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
+<script src="kanji-reference-data.js?v=joyo-1"></script>
+<script src="kanji-reference.js?v=joyo-1"></script>
+<script src="word-collections.js?v=word-collections-2"></script>
+<script src="wanikani-levels.js?v=wanikani-levels-2"></script>
+<script src="travel-content.js?v=companions-1"></script>
+<script src="travel-system.js?v=companions-1"></script>
+<script src="app.js?v=retry-spacing-2"></script>
+<script src="auth.js?v=retry-persistence-1"></script>
+
+</body>
 </html>
