@@ -2,8 +2,8 @@
   {
     "id": "fruit",
     "category": "FRUIT",
-    "promptEn": "Name a fruit",
-    "promptJa": "果物を1つ言おう",
+    "promptEn": "Name a fruit, including one often used as a vegetable",
+    "promptJa": "果物を1つ言おう（野菜として使うものもOK）",
     "answers": [
       {"word":"apple","ja":"りんご","tier":"common"},
       {"word":"banana","ja":"バナナ","tier":"common"},
@@ -36,7 +36,28 @@
       {"word":"blackberry","ja":"ブラックベリー","tier":"superRare"},
       {"word":"passion fruit","ja":"パッションフルーツ","tier":"legendary"},
       {"word":"guava","ja":"グアバ","tier":"legendary"},
-      {"word":"jackfruit","ja":"ジャックフルーツ","tier":"legendary"}
+      {"word":"jackfruit","ja":"ジャックフルーツ","tier":"legendary"},
+      {"word":"tomato","ja":"トマト","tier":"rare"},
+      {"word":"cucumber","ja":"きゅうり","tier":"rare"},
+      {"word":"pumpkin","ja":"かぼちゃ","tier":"rare"},
+      {"word":"bell pepper","ja":"ピーマン","tier":"rare","aliases":["sweet pepper","capsicum","pepper"]},
+      {"word":"eggplant","ja":"なす","tier":"rare","aliases":["aubergine"]},
+      {"word":"zucchini","ja":"ズッキーニ","tier":"superRare","aliases":["courgette"]},
+      {"word":"squash","ja":"かぼちゃ類","tier":"superRare"},
+      {"word":"okra","ja":"オクラ","tier":"superRare"},
+      {"word":"corn","ja":"とうもろこし","tier":"rare","aliases":["maize"]},
+      {"word":"green bean","ja":"さやいんげん","tier":"superRare","aliases":["green beans"]},
+      {"word":"olive","ja":"オリーブ","tier":"rare"},
+      {"word":"mandarin","ja":"みかん","tier":"uncommon","aliases":["mandarin orange","tangerine","satsuma","clementine"]},
+      {"word":"lime","ja":"ライム","tier":"rare"},
+      {"word":"cantaloupe","ja":"赤肉メロン","tier":"superRare"},
+      {"word":"honeydew melon","ja":"青肉メロン","tier":"superRare","aliases":["honeydew"]},
+      {"word":"apricot","ja":"あんず","tier":"superRare"},
+      {"word":"nectarine","ja":"ネクタリン","tier":"legendary"},
+      {"word":"cranberry","ja":"クランベリー","tier":"superRare"},
+      {"word":"date","ja":"デーツ","tier":"superRare"},
+      {"word":"star fruit","ja":"スターフルーツ","tier":"legendary","aliases":["carambola"]},
+      {"word":"mulberry","ja":"桑の実","tier":"legendary"}
     ]
   },
   {

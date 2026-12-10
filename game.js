@@ -389,6 +389,17 @@ async function loadQuestions() {
     const response = await fetch("./data/questions.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Question file could not be loaded.");
     questionSet = await response.json();
+    const savedDraft = localStorage.getItem("gacha-word-quest-data");
+    if (savedDraft) {
+      try {
+        const parsedDraft = JSON.parse(savedDraft);
+        if (Array.isArray(parsedDraft) && parsedDraft.length === 7 && parsedDraft.every((question) => question && Array.isArray(question.answers))) {
+          questionSet = parsedDraft;
+        }
+      } catch (_) {
+        // Ignore a damaged local draft and keep the published question file.
+      }
+    }
     if (questionSet.length !== 7) throw new Error("The content file must contain seven questions.");
     renderHomeFriends();
     renderTierLegend();
