@@ -34,6 +34,8 @@ let records = [];
 let currentMisses = [];
 let soundEnabled = false;
 let audioContext = null;
+let questionsReadyPromise = null;
+let questionLoadError = "";
 
 function setScreen(screen) {
   [homeScreen, playScreen, resultsScreen].forEach((item) => {
@@ -331,10 +333,14 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 }
 
-function startGame(mode) {
+async function startGame(mode) {
   if (questionSet.length !== 7) {
-    showToast("The question list needs seven questions before play can start.");
-    return;
+    showToast("Loading the word list… one moment!");
+    const loaded = questionsReadyPromise ? await questionsReadyPromise : false;
+    if (!loaded || questionSet.length !== 7) {
+      showToast(questionLoadError || "The word list could not be loaded. Please refresh the page.");
+      return;
+    }
   }
   currentMode = mode;
   currentQuestions = questionSet.slice();
@@ -387,8 +393,11 @@ function playChime(kind) {
 async function loadQuestions() {
   try {
     const response = await fetch("./data/questions.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Question file could not be loaded.");
-    questionSet = await response.json();
+    if (!response.ok) throw new Error("Could not find data/questions.json. Upload that file with the website.");
+    const publishedQuestions = await response.json();
+    if (!Array.isArray(publishedQuestions)) throw new Error("data/questions.json must contain a list of questions.");
+    if (publishedQuestions.length !== 7) throw new Error("Found " + publishedQuestions.length + " questions. The game needs exactly 7 in data/questions.json.");
+    questionSet = publishedQuestions;
     const savedDraft = localStorage.getItem("gacha-word-quest-data");
     if (savedDraft) {
       try {
@@ -404,9 +413,13 @@ async function loadQuestions() {
     renderHomeFriends();
     renderTierLegend();
     renderCollectionSlots();
+    return true;
   } catch (error) {
     console.error(error);
-    showToast("Could not load questions. Open the site with the local server.");
+    questionLoadError = error.message || "Could not load the question list.";
+    showToast(questionLoadError);
+    questionSet = [];
+    return false;
   }
 }
 
@@ -424,4 +437,4 @@ $("#sound-toggle").addEventListener("click", (event) => {
 
 renderHomeFriends();
 renderTierLegend();
-loadQuestions();
+questionsReadyPromise = loadQuestions();
