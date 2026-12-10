@@ -1,0 +1,9 @@
+{
+  "name": "gacha-word-quest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A pixel-art gacha vocabulary game for English class.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
